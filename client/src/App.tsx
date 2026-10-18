@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext.js';
 import { ThemeProvider } from './context/ThemeContext.js';
 import { Navbar } from './components/Navbar.js';
@@ -47,7 +47,7 @@ export const App: React.FC = () => {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <BrowserRouter>
+        <HashRouter>
           <div className="min-h-screen flex flex-col bg-white dark:bg-[#0B0F17] text-[#0A192F] dark:text-[#F8FAFC] transition-colors duration-300">
             <Navbar />
             <main className="flex-1">
@@ -114,7 +114,7 @@ export const App: React.FC = () => {
           <Footer />
           <FloatingUtilityBar />
         </div>
-      </BrowserRouter>
+      </HashRouter>
     </AuthProvider>
   </ThemeProvider>
   );
