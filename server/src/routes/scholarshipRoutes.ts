@@ -1,0 +1,17 @@
+import { Router } from 'express';
+import {
+  getScholarships,
+  getScholarshipById,
+  compareScholarships,
+  reportScholarship
+} from '../controllers/scholarshipController.js';
+import { optionalAuthMiddleware, authMiddleware } from '../middleware/authMiddleware.js';
+
+const router = Router();
+
+router.get('/', optionalAuthMiddleware, getScholarships);
+router.post('/compare', compareScholarships);
+router.get('/:id', optionalAuthMiddleware, getScholarshipById);
+router.post('/:id/report', optionalAuthMiddleware, reportScholarship);
+
+export default router;

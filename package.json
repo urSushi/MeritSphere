@@ -1,0 +1,21 @@
+{
+  "name": "meritsphere-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MeritSphere - Scholarship Discovery and Application Support System",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "setup:db": "npm --prefix server run prisma:setup",
+    "seed:db": "npm --prefix server run prisma:seed",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"cyan,magenta\" \"npm run dev:server\" \"npm run dev:client\"",
+    "build:client": "npm --prefix client run build",
+    "build:server": "npm --prefix server run build",
+    "build": "npm run build:server && npm run build:client",
+    "test": "npm --prefix server test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

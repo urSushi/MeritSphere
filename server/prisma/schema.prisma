@@ -1,0 +1,258 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         String    @default("STUDENT") // STUDENT, PROVIDER, ADMIN
+  phone        String?
+  dateOfBirth  String?
+  profilePhoto String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  studentProfile    StudentProfile?
+  providerProfile   ProviderProfile?
+  applications      Application[]
+  documents         Document[]
+  savedScholarships SavedScholarship[]
+  notifications     Notification[]
+  achievements      StudentAchievement[]
+  auditLogs         AuditLog[]
+  successStories    SuccessStory[]
+}
+
+model StudentProfile {
+  id                   String   @id @default(uuid())
+  userId               String   @unique
+  educationLevel       String   @default("Undergraduate") // High School, Undergraduate, Graduate, Postgraduate
+  fieldOfStudy         String   @default("Computer Science")
+  gpa                  Float    @default(3.50)
+  toeflScore           Int?
+  ieltsScore           Float?
+  greScore             Int?
+  skills               String   @default("")
+  achievements         String   @default("")
+  preferredCountry     String   @default("")
+  preferredUniversity  String?
+  preferredDegree      String   @default("Masters")
+  fundingPreference    String   @default("Full") // Full, Partial, Any
+  completionPercentage Int      @default(50)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ProviderProfile {
+  id               String   @id @default(uuid())
+  userId           String   @unique
+  organizationName String
+  type             String   @default("Government") // Government, University, Foundation, Non-Profit
+  email            String
+  phone            String?
+  address          String?
+  website          String?
+  logo             String?
+  isVerified       Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scholarships Scholarship[]
+}
+
+model Country {
+  id          String   @id @default(uuid())
+  code        String   @unique
+  name        String
+  continent   String
+  flagEmoji   String
+  description String
+  createdAt   DateTime @default(now())
+
+  universities University[]
+}
+
+model University {
+  id           String   @id @default(uuid())
+  countryId    String
+  name         String
+  website      String?
+  worldRanking Int?
+  logo         String?
+  city         String
+  createdAt    DateTime @default(now())
+
+  country      Country       @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  scholarships Scholarship[]
+}
+
+model Scholarship {
+  id                  String   @id @default(uuid())
+  providerId          String
+  universityId        String?
+  title               String
+  description         String
+  amount              String   // e.g., "$45,000/yr", "Full Tuition + Stipend"
+  fundingType         String   @default("Full") // Full, Partial, Tuition, Stipend
+  degreeLevel         String   @default("Masters") // Bachelors, Masters, PhD, Postdoc, All
+  fieldOfStudy        String   @default("All Fields")
+  minGpa              Float    @default(3.00)
+  minIelts            Float?
+  minToefl            Int?
+  eligibleCountries   String   @default("All Countries")
+  requiredDocuments   String   @default("TRANSCRIPT,CV,SOP,LOR")
+  applicationDeadline DateTime
+  isVerified          Boolean  @default(true)
+  officialLink        String
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  provider       ProviderProfile    @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  university     University?        @relation(fields: [universityId], references: [id], onDelete: SetNull)
+  applications   Application[]
+  savedBy        SavedScholarship[]
+  successStories SuccessStory[]
+}
+
+model Application {
+  id             String   @id @default(uuid())
+  studentId      String
+  scholarshipId  String
+  applicationDate DateTime @default(now())
+  status         String   @default("Saved") // Saved, Preparing, Documents Ready, Applied, Under Review, Shortlisted, Interview, Selected, Rejected
+  remarks        String?
+  readinessScore Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  student     User                     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  scholarship Scholarship              @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+  documents   ApplicationDocumentLink[]
+
+  @@unique([studentId, scholarshipId])
+}
+
+model DocumentType {
+  id          String   @id @default(uuid())
+  name        String
+  code        String   @unique // TRANSCRIPT, CV, SOP, LOR, LANGUAGE_TEST, PASSPORT
+  description String
+  isMandatory Boolean  @default(true)
+
+  documents Document[]
+}
+
+model Document {
+  id          String    @id @default(uuid())
+  userId      String
+  docTypeId   String
+  title       String
+  filePath    String
+  fileName    String
+  fileSize    Int
+  uploadDate  DateTime  @default(now())
+  expiryDate  DateTime?
+  isVerified  Boolean   @default(false)
+
+  user             User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  docType          DocumentType              @relation(fields: [docTypeId], references: [id], onDelete: Cascade)
+  applicationLinks ApplicationDocumentLink[]
+}
+
+model ApplicationDocumentLink {
+  id            String @id @default(uuid())
+  applicationId String
+  documentId    String
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  document    Document    @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([applicationId, documentId])
+}
+
+model SavedScholarship {
+  id            String   @id @default(uuid())
+  studentId     String
+  scholarshipId String
+  category      String   @default("Favorites") // Favorites, Top Priority, Safety
+  createdAt     DateTime @default(now())
+
+  student     User        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  scholarship Scholarship @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, scholarshipId])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String
+  message   String
+  type      String   @default("SYSTEM") // DEADLINE, STATUS, MATCH, DOCUMENT, SYSTEM
+  isRead    Boolean  @default(false)
+  link      String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Achievement {
+  id              String   @id @default(uuid())
+  code            String   @unique // EXPLORER, PROFILE_READY, DOCUMENT_READY, FIRST_APP, GLOBAL_EXPLORER, WINNER
+  title           String
+  description     String
+  icon            String
+  requirementType String
+
+  earnedBy StudentAchievement[]
+}
+
+model StudentAchievement {
+  id            String   @id @default(uuid())
+  studentId     String
+  achievementId String
+  earnedAt      DateTime @default(now())
+
+  student     User        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, achievementId])
+}
+
+model SuccessStory {
+  id                 String   @id @default(uuid())
+  studentId          String
+  scholarshipId      String
+  title              String
+  story              String
+  winnerYear         Int
+  destinationCountry String
+  isFeatured         Boolean  @default(true)
+  createdAt          DateTime @default(now())
+
+  student     User        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  scholarship Scholarship @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  details   String
+  ipAddress String?
+  timestamp DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}

@@ -1,0 +1,475 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+}
+
+/* ==========================================================================
+   Pure White Canvas & Off-White Element Architecture
+   Theme Canvas: Pure White (#FFFFFF)
+   Elements & Boxes: Off-White (#F8FAFC) with crisp border (#E2E8F0)
+   Typography: Deep Navy Blue (#0A192F) & Crisp Black (#000000)
+   ========================================================================== */
+
+/* Light Mode Canvas: Pure White (#FFFFFF) */
+html:not(.dark),
+html:not(.dark) body,
+html:not(.dark) #root,
+html:not(.dark) main {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  color: #0A192F !important;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  min-height: 100vh;
+}
+
+/* Dark Mode Canvas: Deep Slate Navy (#0B0F17) */
+html.dark,
+html.dark body,
+html.dark #root,
+html.dark main {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: #0B0F17 !important;
+  background-image: linear-gradient(180deg, #0B0F17 0%, #0F172A 100%) !important;
+  color: #F8FAFC !important;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  min-height: 100vh;
+}
+
+/* Typography defaults in @layer base (Without !important so utility classes like text-white or text-slate-300 take precedence) */
+@layer base {
+  html:not(.dark) h1,
+  html:not(.dark) h2,
+  html:not(.dark) h3,
+  html:not(.dark) h4,
+  html:not(.dark) h5,
+  html:not(.dark) h6 {
+    color: #0A192F;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  html:not(.dark) p {
+    color: #1E293B;
+  }
+
+  html.dark h1,
+  html.dark h2,
+  html.dark h3,
+  html.dark h4,
+  html.dark h5,
+  html.dark h6 {
+    color: #F8FAFC;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  html.dark p {
+    color: #94A3B8;
+  }
+}
+
+/* Base button and micro-interactions */
+@layer base {
+  button,
+  .btn,
+  input[type="button"],
+  input[type="submit"] {
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.18s ease,
+                border-color 0.18s ease,
+                box-shadow 0.18s ease,
+                color 0.18s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:hover:not(:disabled),
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  button:active:not(:disabled),
+  .btn:active:not(:disabled) {
+    transform: scale(0.97) translateY(0.5px);
+  }
+
+  *, *::before, *::after {
+    border-color: inherit;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0B0F17;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #243046;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3B4B68;
+}
+
+/* ==========================================================================
+   Surfaces & Elevated Grey Boxes
+   In Light Mode: Solid Light Grey (#EEF2F6) with crisp slate border (#CBD5E1)
+   In Dark Mode: Slate Navy (#1E293B) with subtle border (#334155)
+   ========================================================================== */
+.card-box,
+.pro-card,
+.warm-card,
+.metallic-card,
+.box-highlight,
+.offwhite-box,
+.offwhite-card,
+.grey-box,
+.gray-box {
+  background-color: #EEF2F6 !important;
+  border: 1px solid #CBD5E1 !important;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05);
+  border-radius: 1rem;
+}
+
+.dark .card-box,
+.dark .pro-card,
+.dark .warm-card,
+.dark .metallic-card,
+.dark .box-highlight,
+.dark .offwhite-box,
+.dark .offwhite-card,
+.dark .grey-box,
+.dark .gray-box {
+  background-color: #1E293B !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.4);
+  border-radius: 1rem;
+}
+
+/* Explicit High-Contrast Text Enforcement Inside Box Elements */
+html:not(.dark) .grey-box,
+html:not(.dark) .gray-box,
+html:not(.dark) .card-box,
+html:not(.dark) .pro-card,
+html:not(.dark) .offwhite-box,
+html:not(.dark) .offwhite-card {
+  color: #0A192F !important;
+}
+
+html:not(.dark) .grey-box h1,
+html:not(.dark) .grey-box h2,
+html:not(.dark) .grey-box h3,
+html:not(.dark) .grey-box h4,
+html:not(.dark) .grey-box h5,
+html:not(.dark) .grey-box h6,
+html:not(.dark) .gray-box h1,
+html:not(.dark) .gray-box h2,
+html:not(.dark) .gray-box h3,
+html:not(.dark) .gray-box h4,
+html:not(.dark) .card-box h1,
+html:not(.dark) .card-box h2,
+html:not(.dark) .card-box h3,
+html:not(.dark) .card-box h4,
+html:not(.dark) .metric-number,
+html:not(.dark) .grey-box .metric-number,
+html:not(.dark) .grey-box .text-2xl,
+html:not(.dark) .grey-box .text-3xl,
+html:not(.dark) .grey-box strong,
+html:not(.dark) .grey-box b {
+  color: #0A192F !important;
+  font-weight: 800 !important;
+}
+
+html:not(.dark) .grey-box p,
+html:not(.dark) .gray-box p,
+html:not(.dark) .card-box p,
+html:not(.dark) .metric-label,
+html:not(.dark) .grey-box .metric-label {
+  color: #1E293B !important;
+}
+
+html:not(.dark) .metric-icon-box {
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+}
+
+html.dark .grey-box,
+html.dark .gray-box,
+html.dark .card-box,
+html.dark .pro-card,
+html.dark .offwhite-box,
+html.dark .offwhite-card {
+  color: #F8FAFC !important;
+}
+
+html.dark .grey-box h1,
+html.dark .grey-box h2,
+html.dark .grey-box h3,
+html.dark .grey-box h4,
+html.dark .grey-box h5,
+html.dark .grey-box h6,
+html.dark .gray-box h1,
+html.dark .gray-box h2,
+html.dark .gray-box h3,
+html.dark .gray-box h4,
+html.dark .card-box h1,
+html.dark .card-box h2,
+html.dark .card-box h3,
+html.dark .card-box h4,
+html.dark .metric-number,
+html.dark .grey-box .metric-number,
+html.dark .grey-box .text-2xl,
+html.dark .grey-box .text-3xl,
+html.dark .grey-box strong,
+html.dark .grey-box b {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+html.dark .grey-box p,
+html.dark .gray-box p,
+html.dark .card-box p,
+html.dark .metric-label,
+html.dark .grey-box .metric-label {
+  color: #E2E8F0 !important;
+}
+
+html.dark .metric-icon-box {
+  background-color: #0F172A !important;
+  border-color: #334155 !important;
+}
+
+/* Calming, Accessible Floating Bars */
+.floating-bar {
+  background: rgba(238, 242, 246, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+}
+
+.dark .floating-bar {
+  background: rgba(30, 41, 59, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid #334155;
+  box-shadow: 0 8px 24px -2px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle, Natural Shadows (Eliminating all harsh neon halos) */
+.electric-glow,
+.luminous-glow,
+.jelly-glow {
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.12);
+}
+
+.dark .electric-glow,
+.dark .luminous-glow,
+.dark .jelly-glow {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Floating Cards with Gentle, Calming Elevation (No Artificial Glows) */
+.floating-card {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.22s ease;
+}
+
+.floating-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+  border-color: #94A3B8;
+}
+
+.dark .floating-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.5), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
+  border-color: #475569;
+}
+
+/* Gentle keyframe float for special badges */
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.subtle-float {
+  animation: subtle-float 4.5s ease-in-out infinite;
+}
+
+/* Brand Gradient Buttons */
+.gradient-brand {
+  background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);
+  color: #FFFFFF;
+}
+
+.dark .gradient-brand {
+  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+  color: #FFFFFF;
+}
+
+/* Light Theme High-Contrast Legibility Tokens - Crisp & Always Readable */
+html:not(.dark) .text-slate-400,
+html:not(.dark) .text-gray-400 {
+  color: #475569 !important;
+}
+
+html:not(.dark) .text-slate-500,
+html:not(.dark) .text-gray-500 {
+  color: #334155 !important;
+}
+
+html:not(.dark) .text-slate-600,
+html:not(.dark) .text-gray-600 {
+  color: #1E293B !important;
+}
+
+html:not(.dark) .text-slate-700,
+html:not(.dark) .text-gray-700,
+html:not(.dark) .text-slate-800,
+html:not(.dark) .text-gray-800 {
+  color: #0A192F !important;
+}
+
+/* Dark Theme High-Contrast Legibility Tokens - Bright Silver & White */
+html.dark .text-slate-300,
+html.dark .text-gray-300 {
+  color: #F1F5F9 !important;
+}
+
+html.dark .text-slate-400,
+html.dark .text-gray-400 {
+  color: #CBD5E1 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-gray-500 {
+  color: #94A3B8 !important;
+}
+
+/* ==========================================================================
+   Footer - Pure White Text Architecture
+   Guarantees 100% white and bright text inside footer in light mode & dark mode
+   ========================================================================== */
+footer,
+html:not(.dark) footer,
+html.dark footer {
+  background-color: #0A192F !important;
+  color: #FFFFFF !important;
+}
+
+footer h1,
+footer h2,
+footer h3,
+footer h4,
+footer h5,
+footer h6,
+html:not(.dark) footer h1,
+html:not(.dark) footer h2,
+html:not(.dark) footer h3,
+html:not(.dark) footer h4,
+html:not(.dark) footer h5,
+html:not(.dark) footer h6 {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+footer p,
+html:not(.dark) footer p,
+footer .footer-desc {
+  color: #E2E8F0 !important;
+}
+
+footer a,
+html:not(.dark) footer a,
+footer li,
+html:not(.dark) footer li {
+  color: #F1F5F9 !important;
+}
+
+footer a:hover,
+html:not(.dark) footer a:hover {
+  color: #60A5FA !important;
+}
+
+footer .footer-muted,
+html:not(.dark) footer .footer-muted {
+  color: #CBD5E1 !important;
+}
+
+/* ==========================================================================
+   Award Package Badge Component - Crisp White Label & Vivid Emerald Amount
+   Guarantees pure white text for the Award Package heading on dark pill background
+   ========================================================================== */
+.award-package-box,
+html:not(.dark) .award-package-box,
+html.dark .award-package-box {
+  background-color: #0A192F !important;
+  border-color: #1E2D4A !important;
+}
+
+.award-package-label,
+html:not(.dark) .award-package-label,
+html.dark .award-package-label {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+}
+
+.award-package-amount,
+html:not(.dark) .award-package-amount,
+html.dark .award-package-amount {
+  color: #34D399 !important;
+  font-weight: 900 !important;
+}
+
+/* ==========================================================================
+   Reviewer and Testimonial Names
+   Light Mode: Solid Deep Black (#000000) for highest contrast on light cards
+   Dark Mode: Crisp Pure White (#FFFFFF) for highest contrast on dark cards
+   ========================================================================== */
+.reviewer-name,
+html:not(.dark) .reviewer-name {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+html.dark .reviewer-name {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+
+
