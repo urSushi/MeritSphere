@@ -4,6 +4,7 @@ import { api } from '../api/index.js';
 import { Scholarship, SuccessStory, Review } from '../types/index.js';
 import { DeadlineBadge } from '../components/DeadlineBadge.js';
 import { ReviewModal } from '../components/ReviewModal.js';
+import { UniversityScholarshipsSection } from '../components/UniversityScholarshipsSection.js';
 import {
   Search,
   Sparkles,
@@ -39,7 +40,11 @@ export const HomePage: React.FC = () => {
       .then(([schRes, stories, revs]) => {
         setFeaturedScholarships(schRes.scholarships.slice(0, 3));
         setSuccessStories(stories || []);
-        setReviews(revs || []);
+        const sortedRevs = (revs || []).sort((a: any, b: any) => {
+          if (b.rating !== a.rating) return b.rating - a.rating;
+          return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
+        });
+        setReviews(sortedRevs);
       })
       .catch(console.error)
       .finally(() => setLoading(false));
@@ -298,6 +303,9 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* Dedicated University Scholarship Offers Section */}
+      <UniversityScholarshipsSection />
 
       {/* Featured Success Stories & Community Reviews */}
       {(successStories.length > 0 || reviews.length > 0) && (

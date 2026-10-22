@@ -35,7 +35,7 @@ export async function getDocuments(req: AuthenticatedRequest, res: Response) {
         ...doc,
         isExpired,
         daysToExpiry,
-        usedInApplicationsCount: doc.applicationLinks.length
+        usedInApplicationsCount: doc.applicationLinks ? doc.applicationLinks.length : 0
       };
     });
 
@@ -49,7 +49,9 @@ export async function getDocuments(req: AuthenticatedRequest, res: Response) {
 export async function uploadDocument(req: AuthenticatedRequest, res: Response) {
   try {
     const userId = req.user!.id;
-    const { docTypeId, title, fileName, fileSize, expiryDate } = req.body;
+    const file = (req as any).file;
+    const { docTypeId, title, expiryDate } = req.body;
+    let { fileName, fileSize } = req.body;
 
     if (!docTypeId || !title) {
       return res.status(400).json({ error: 'Document type and title are required' });
@@ -62,17 +64,27 @@ export async function uploadDocument(req: AuthenticatedRequest, res: Response) {
       return res.status(404).json({ error: 'Invalid document type' });
     }
 
-    const safeFileName = fileName || `${docType.code.toLowerCase()}_${Date.now()}.pdf`;
-    const safeFileSize = parseInt(fileSize) || 450000;
+    let filePath = '';
+    if (file) {
+      fileName = file.originalname;
+      fileSize = file.size;
+      filePath = `/uploads/documents/${file.filename}`;
+    } else {
+      const safeFileName = fileName || `${docType.code.toLowerCase()}_${Date.now()}.pdf`;
+      const safeFileSize = parseInt(fileSize) || 450000;
+      filePath = `/uploads/documents/${safeFileName}`;
+      fileName = safeFileName;
+      fileSize = safeFileSize;
+    }
 
     const document = await prisma.document.create({
       data: {
         userId,
         docTypeId,
         title,
-        fileName: safeFileName,
-        filePath: `/uploads/documents/${safeFileName}`,
-        fileSize: safeFileSize,
+        fileName,
+        filePath,
+        fileSize,
         expiryDate: expiryDate ? new Date(expiryDate) : null,
         isVerified: true
       },

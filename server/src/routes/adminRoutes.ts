@@ -4,7 +4,12 @@ import {
   getUsers,
   verifyProvider,
   verifyScholarship,
-  getAuditLogs
+  getAuditLogs,
+  getAllScholarships,
+  approveScholarship,
+  declineScholarship,
+  deleteScholarship,
+  getAllApplications
 } from '../controllers/adminController.js';
 import { authMiddleware } from '../middleware/authMiddleware.js';
 import { requireRole } from '../middleware/roleMiddleware.js';
@@ -19,5 +24,14 @@ router.get('/users', getUsers);
 router.patch('/verify-provider/:id', verifyProvider);
 router.patch('/verify-scholarship/:id', verifyScholarship);
 router.get('/audit-logs', getAuditLogs);
+
+// Scholarship Governance & Approval Routes
+router.get('/scholarships', getAllScholarships);
+router.patch('/scholarships/:id/approve', approveScholarship);
+router.patch('/scholarships/:id/decline', declineScholarship);
+router.delete('/scholarships/:id', deleteScholarship);
+
+// Student Applications Oversight Route
+router.get('/applications', getAllApplications);
 
 export default router;

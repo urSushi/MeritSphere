@@ -50,7 +50,11 @@ const studentProfileSchema = new Schema({
   preferredUniversity: { type: String, default: '' },
   preferredDegree: { type: String, default: 'Masters' },
   fundingPreference: { type: String, default: 'Full' },
-  completionPercentage: { type: Number, default: 60 }
+  completionPercentage: { type: Number, default: 60 },
+  targetGpa: { type: Number, default: null },
+  targetIelts: { type: Number, default: null },
+  targetToefl: { type: Number, default: null },
+  targetGre: { type: Number, default: null }
 }, schemaOptions);
 
 // --- Provider Profile Model ---
@@ -106,7 +110,10 @@ const scholarshipSchema = new Schema({
   requiredDocuments: { type: String, default: 'TRANSCRIPT,CV,SOP,LOR' },
   applicationDeadline: { type: Date, required: true },
   isVerified: { type: Boolean, default: true },
-  officialLink: { type: String, required: true }
+  approvalStatus: { type: String, enum: ['PENDING', 'APPROVED', 'REJECTED'], default: 'APPROVED' },
+  adminRemarks: { type: String, default: '' },
+  officialLink: { type: String, required: true },
+  isUniversitySpecific: { type: Boolean, default: false }
 }, schemaOptions);
 
 // --- Application Model ---
@@ -232,6 +239,26 @@ const reviewSchema = new Schema({
   isFeatured: { type: Boolean, default: true }
 }, schemaOptions);
 
+// --- Planner Task Model ---
+const plannerTaskSchema = new Schema({
+  _id: { type: String, default: () => crypto.randomUUID() },
+  studentId: { type: String, required: true, ref: 'User' },
+  scholarshipId: { type: String, default: null, ref: 'Scholarship' },
+  title: { type: String, required: true },
+  description: { type: String, default: '' },
+  category: { type: String, enum: ['DOCUMENT', 'ESSAY', 'RECOMMENDATION', 'EXAM', 'GENERAL'], default: 'DOCUMENT' },
+  urgency: { type: String, enum: ['HIGH', 'MEDIUM', 'LOW'], default: 'MEDIUM' },
+  dueDate: { type: Date, default: null },
+  leadDays: { type: Number, default: 7 },
+  actionUrl: { type: String, default: '' },
+  actionText: { type: String, default: 'Take Action' },
+  isCompleted: { type: Boolean, default: false },
+  isCustom: { type: Boolean, default: false },
+  completedAt: { type: Date, default: null }
+}, schemaOptions);
+
+plannerTaskSchema.index({ studentId: 1, isCompleted: 1 });
+
 // Export Mongoose Models
 export const User = mongoose.models.User || mongoose.model('User', userSchema);
 export const StudentProfile = mongoose.models.StudentProfile || mongoose.model('StudentProfile', studentProfileSchema);
@@ -250,3 +277,4 @@ export const StudentAchievement = mongoose.models.StudentAchievement || mongoose
 export const SuccessStory = mongoose.models.SuccessStory || mongoose.model('SuccessStory', successStorySchema);
 export const Review = mongoose.models.Review || mongoose.model('Review', reviewSchema);
 export const AuditLog = mongoose.models.AuditLog || mongoose.model('AuditLog', auditLogSchema);
+export const PlannerTask = mongoose.models.PlannerTask || mongoose.model('PlannerTask', plannerTaskSchema);

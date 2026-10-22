@@ -61,7 +61,16 @@ export const db = {
       }
       if (include?.savedScholarships) {
         const saves = await models.SavedScholarship.find({ studentId: res.id });
-        res.savedScholarships = normalizeDocs(saves);
+        const nSaves = normalizeDocs(saves);
+        if (include.savedScholarships.include?.scholarship) {
+          const schIds = nSaves.map((s: any) => s.scholarshipId);
+          const schs = await models.Scholarship.find({ _id: { $in: schIds } });
+          const schMap = new Map(schs.map((s: any) => [s._id.toString(), normalizeDoc(s)]));
+          for (const s of nSaves) {
+            s.scholarship = schMap.get(s.scholarshipId) || null;
+          }
+        }
+        res.savedScholarships = nSaves;
       }
       if (include?.achievements) {
         const achs = await models.StudentAchievement.find({ studentId: res.id });
@@ -170,14 +179,27 @@ export const db = {
     async findMany({ include, orderBy }: any = {}) {
       const docs = await models.Country.find().sort({ name: 1 });
       const countries = normalizeDocs(docs);
-      if (include?.universities) {
+      if (include?.universities && countries.length > 0) {
+        const countryIds = countries.map(c => c.id);
+        const allUnis = await models.University.find({ countryId: { $in: countryIds } });
+        const normUnis = normalizeDocs(allUnis);
+        const uniIds = normUnis.map(u => u.id);
+
+        const schCounts = await models.Scholarship.aggregate([
+          { $match: { universityId: { $in: uniIds } } },
+          { $group: { _id: "$universityId", count: { $sum: 1 } } }
+        ]);
+        const countMap = new Map((schCounts as any[]).map(sc => [sc._id.toString(), sc.count]));
+
+        const unisByCountry = new Map<string, any[]>();
+        for (const u of normUnis) {
+          u._count = { scholarships: countMap.get(u.id) || 0 };
+          const list = unisByCountry.get(u.countryId) || [];
+          list.push(u);
+          unisByCountry.set(u.countryId, list);
+        }
         for (const c of countries) {
-          const unis = await models.University.find({ countryId: c.id });
-          c.universities = normalizeDocs(unis);
-          for (const u of c.universities) {
-            const count = await models.Scholarship.countDocuments({ universityId: u.id });
-            u._count = { scholarships: count };
-          }
+          c.universities = unisByCountry.get(c.id) || [];
         }
       }
       return countries;
@@ -199,14 +221,32 @@ export const db = {
       if (orderBy?.worldRanking) q = q.sort({ worldRanking: 1 });
       const docs = await q.exec();
       const unis = normalizeDocs(docs);
+      if (unis.length === 0) return [];
+
+      const countryIds = Array.from(new Set(unis.map(u => u.countryId).filter(Boolean)));
+      const uniIds = unis.map(u => u.id);
+
+      const [countries, schCounts] = await Promise.all([
+        include?.country && countryIds.length > 0
+          ? models.Country.find({ _id: { $in: countryIds } })
+          : Promise.resolve([]),
+        include?._count?.select?.scholarships
+          ? models.Scholarship.aggregate([
+              { $match: { universityId: { $in: uniIds } } },
+              { $group: { _id: "$universityId", count: { $sum: 1 } } }
+            ])
+          : Promise.resolve([])
+      ]);
+
+      const countryMap = new Map(countries.map(c => [c._id.toString(), normalizeDoc(c)]));
+      const countMap = new Map((schCounts as any[]).map(sc => [sc._id.toString(), sc.count]));
+
       for (const u of unis) {
         if (include?.country) {
-          const c = await models.Country.findById(u.countryId);
-          u.country = normalizeDoc(c);
+          u.country = countryMap.get(u.countryId) || null;
         }
         if (include?._count?.select?.scholarships) {
-          const count = await models.Scholarship.countDocuments({ universityId: u.id });
-          u._count = { scholarships: count };
+          u._count = { scholarships: countMap.get(u.id) || 0 };
         }
       }
       return unis;
@@ -226,6 +266,15 @@ export const db = {
         if (where.minGpa?.lte) filter.minGpa = { $lte: where.minGpa.lte };
         if (where.providerId) filter.providerId = where.providerId;
         if (where.id?.in) filter._id = { $in: where.id.in };
+        if (where.approvalStatus !== undefined) {
+          filter.approvalStatus = where.approvalStatus;
+        }
+        if (where.isVerified !== undefined) {
+          filter.isVerified = where.isVerified;
+        }
+        if (where.isUniversitySpecific !== undefined) {
+          filter.isUniversitySpecific = where.isUniversitySpecific;
+        }
         if (where.degreeLevel?.contains) {
           filter.degreeLevel = new RegExp(where.degreeLevel.contains, 'i');
         }
@@ -233,7 +282,6 @@ export const db = {
           filter.fieldOfStudy = new RegExp(where.fieldOfStudy.contains, 'i');
         }
         if (where.OR && Array.isArray(where.OR)) {
-          // Flatten text searches
           const orTerms: any[] = [];
           for (const item of where.OR) {
             if (item.title?.contains) orTerms.push({ title: new RegExp(item.title.contains, 'i') });
@@ -242,6 +290,18 @@ export const db = {
             if (item.fieldOfStudy === 'All Fields') orTerms.push({ fieldOfStudy: 'All Fields' });
           }
           if (orTerms.length > 0) filter.$or = orTerms;
+        }
+      }
+
+      // Filter by country code directly in DB if specified
+      if (where?.university?.country?.code) {
+        const targetCode = where.university.country.code.toUpperCase();
+        const countryDoc = await models.Country.findOne({ code: targetCode });
+        if (countryDoc) {
+          const matchingUnis = await models.University.find({ countryId: countryDoc._id });
+          filter.universityId = { $in: matchingUnis.map(u => u._id) };
+        } else {
+          return [];
         }
       }
 
@@ -254,29 +314,54 @@ export const db = {
 
       const docs = await q.exec();
       const scholarships = normalizeDocs(docs);
+      if (scholarships.length === 0) return [];
 
-      // Hydrate relations
+      // High-performance batch hydration
+      const schIds = scholarships.map(s => s.id);
+      const providerIds = Array.from(new Set(scholarships.map(s => s.providerId).filter(Boolean)));
+      const uniIds = Array.from(new Set(scholarships.map(s => s.universityId).filter(Boolean)));
+
+      const [providers, universities, appCounts] = await Promise.all([
+        include?.provider && providerIds.length > 0
+          ? models.ProviderProfile.find({ _id: { $in: providerIds } })
+          : Promise.resolve([]),
+        include?.university && uniIds.length > 0
+          ? models.University.find({ _id: { $in: uniIds } })
+          : Promise.resolve([]),
+        include?._count?.select?.applications
+          ? models.Application.aggregate([
+              { $match: { scholarshipId: { $in: schIds } } },
+              { $group: { _id: "$scholarshipId", count: { $sum: 1 } } }
+            ])
+          : Promise.resolve([])
+      ]);
+
+      const countryIds = Array.from(new Set(universities.map(u => u.countryId).filter(Boolean)));
+      const countries = include?.university?.include?.country && countryIds.length > 0
+        ? await models.Country.find({ _id: { $in: countryIds } })
+        : [];
+
+      const providerMap = new Map(providers.map(p => [p._id.toString(), normalizeDoc(p)]));
+      const countryMap = new Map(countries.map(c => [c._id.toString(), normalizeDoc(c)]));
+      const uniMap = new Map(universities.map(u => {
+        const norm = normalizeDoc(u);
+        if (include?.university?.include?.country) {
+          norm.country = countryMap.get(norm.countryId) || null;
+        }
+        return [norm.id, norm];
+      }));
+      const countMap = new Map((appCounts as any[]).map(a => [a._id.toString(), a.count]));
+
       for (const s of scholarships) {
         if (include?.provider) {
-          const p = await models.ProviderProfile.findById(s.providerId);
-          s.provider = normalizeDoc(p);
+          s.provider = providerMap.get(s.providerId) || null;
         }
         if (include?.university) {
-          const u = await models.University.findById(s.universityId);
-          if (u) {
-            s.university = normalizeDoc(u);
-            if (include.university.include?.country) {
-              const c = await models.Country.findById(s.university.countryId);
-              s.university.country = normalizeDoc(c);
-            }
-          }
+          s.university = uniMap.get(s.universityId) || null;
         }
-      }
-
-      // Filter by country code if specified in where.university.country.code
-      if (where?.university?.country?.code) {
-        const targetCode = where.university.country.code.toUpperCase();
-        return scholarships.filter(s => s.university?.country?.code === targetCode);
+        if (include?._count?.select?.applications) {
+          s._count = { applications: countMap.get(s.id) || 0 };
+        }
       }
 
       return scholarships;
@@ -301,6 +386,10 @@ export const db = {
           }
         }
       }
+      if (include?._count?.select?.applications) {
+        const appCount = await models.Application.countDocuments({ scholarshipId: s.id });
+        s._count = { applications: appCount };
+      }
       return s;
     },
 
@@ -311,6 +400,11 @@ export const db = {
 
     async update({ where, data }: any) {
       const doc = await models.Scholarship.findByIdAndUpdate(where.id, data, { new: true });
+      return normalizeDoc(doc);
+    },
+
+    async delete({ where }: any) {
+      const doc = await models.Scholarship.findByIdAndDelete(where.id);
       return normalizeDoc(doc);
     },
 
@@ -346,31 +440,95 @@ export const db = {
       const filter: any = {};
       if (where?.studentId) filter.studentId = where.studentId;
       if (where?.scholarshipId) filter.scholarshipId = where.scholarshipId;
+      if (where?.status && where.status !== 'ALL') filter.status = where.status;
 
       let q = models.Application.find(filter);
       if (orderBy?.createdAt === 'desc') q = q.sort({ createdAt: -1 });
+      else if (orderBy?.applicationDate === 'desc') q = q.sort({ applicationDate: -1 });
 
       const docs = await q.exec();
       const apps = normalizeDocs(docs);
+      if (apps.length === 0) return [];
+
+      const schIds = Array.from(new Set(apps.map(a => a.scholarshipId).filter(Boolean)));
+      const studentIds = Array.from(new Set(apps.map(a => a.studentId).filter(Boolean)));
+      const appIds = apps.map(a => a.id);
+
+      const [schDocs, students, studentProfiles, docLinks] = await Promise.all([
+        include?.scholarship && schIds.length > 0
+          ? models.Scholarship.find({ _id: { $in: schIds } })
+          : Promise.resolve([]),
+        include?.student && studentIds.length > 0
+          ? models.User.find({ _id: { $in: studentIds } })
+          : Promise.resolve([]),
+        include?.student?.include?.studentProfile && studentIds.length > 0
+          ? models.StudentProfile.find({ userId: { $in: studentIds } })
+          : Promise.resolve([]),
+        include?.documents && appIds.length > 0
+          ? models.ApplicationDocumentLink.find({ applicationId: { $in: appIds } })
+          : Promise.resolve([])
+      ]);
+
+      const normSchs = normalizeDocs(schDocs);
+      const uniIds = Array.from(new Set(normSchs.map((s: any) => s.universityId).filter(Boolean)));
+      const provIds = Array.from(new Set(normSchs.map((s: any) => s.providerId).filter(Boolean)));
+
+      const [unis, providers] = await Promise.all([
+        include?.scholarship?.include?.university && uniIds.length > 0
+          ? models.University.find({ _id: { $in: uniIds } })
+          : Promise.resolve([]),
+        include?.scholarship?.include?.provider && provIds.length > 0
+          ? models.ProviderProfile.find({ _id: { $in: provIds } })
+          : Promise.resolve([])
+      ]);
+
+      const countryIds = Array.from(new Set(unis.map(u => u.countryId).filter(Boolean)));
+      const countries = include?.scholarship?.include?.university?.include?.country && countryIds.length > 0
+        ? await models.Country.find({ _id: { $in: countryIds } })
+        : [];
+
+      const countryMap = new Map(countries.map(c => [c._id.toString(), normalizeDoc(c)]));
+      const uniMap = new Map(unis.map(u => {
+        const nu = normalizeDoc(u);
+        if (include?.scholarship?.include?.university?.include?.country) {
+          nu.country = countryMap.get(nu.countryId) || null;
+        }
+        return [nu.id, nu];
+      }));
+      const provMap = new Map(providers.map(p => [p._id.toString(), normalizeDoc(p)]));
+
+      const schMap = new Map(normSchs.map((s: any) => {
+        if (include?.scholarship?.include?.university) {
+          s.university = uniMap.get(s.universityId) || null;
+        }
+        if (include?.scholarship?.include?.provider) {
+          s.provider = provMap.get(s.providerId) || null;
+        }
+        return [s.id, s];
+      }));
+
+      const spMap = new Map(studentProfiles.map(sp => [sp.userId, normalizeDoc(sp)]));
+      const stMap = new Map(students.map(st => {
+        const nst = normalizeDoc(st);
+        if (include?.student?.include?.studentProfile) {
+          nst.studentProfile = spMap.get(nst.id) || null;
+        }
+        return [nst.id, nst];
+      }));
+
+      const docLinksByApp = new Map<string, any[]>();
+      for (const dl of normalizeDocs(docLinks)) {
+        const list = docLinksByApp.get(dl.applicationId) || [];
+        list.push(dl);
+        docLinksByApp.set(dl.applicationId, list);
+      }
 
       for (const a of apps) {
-        if (include?.scholarship) {
-          const s = await models.Scholarship.findById(a.scholarshipId);
-          a.scholarship = normalizeDoc(s);
-          if (a.scholarship && include.scholarship.include?.university) {
-            const u = await models.University.findById(a.scholarship.universityId);
-            a.scholarship.university = normalizeDoc(u);
-          }
-        }
-        if (include?.student) {
-          const st = await models.User.findById(a.studentId);
-          a.student = normalizeDoc(st);
-        }
-        if (include?.documents) {
-          const links = await models.ApplicationDocumentLink.find({ applicationId: a.id });
-          a.documents = normalizeDocs(links);
-        }
+        if (include?.scholarship) a.scholarship = schMap.get(a.scholarshipId) || null;
+        if (include?.student) a.student = stMap.get(a.studentId) || null;
+        if (include?.documents) a.documents = docLinksByApp.get(a.id) || [];
       }
+
       return apps;
     },
 
@@ -450,9 +608,23 @@ export const db = {
       const docs = await q.exec();
       const results = normalizeDocs(docs);
       if (include?.docType) {
+        const typeIds = Array.from(new Set(results.map((d: any) => d.docTypeId).filter(Boolean)));
+        const types = await models.DocumentType.find({ _id: { $in: typeIds } });
+        const typeMap = new Map(types.map((t: any) => [t._id.toString(), normalizeDoc(t)]));
         for (const d of results) {
-          const dt = await models.DocumentType.findById(d.docTypeId);
-          d.docType = normalizeDoc(dt);
+          d.docType = typeMap.get(d.docTypeId) || null;
+        }
+      }
+      if (include?.applicationLinks) {
+        const docIds = results.map((d: any) => d.id);
+        const links = await models.ApplicationDocumentLink.find({ documentId: { $in: docIds } });
+        const nLinks = normalizeDocs(links);
+        for (const d of results) {
+          d.applicationLinks = nLinks.filter((l: any) => l.documentId === d.id);
+        }
+      } else {
+        for (const d of results) {
+          d.applicationLinks = [];
         }
       }
       return results;
@@ -589,10 +761,12 @@ export const db = {
       if (where?.studentId) filter.studentId = where.studentId;
       const docs = await models.StudentAchievement.find(filter);
       const results = normalizeDocs(docs);
-      if (include?.achievement) {
+      if (include?.achievement && results.length > 0) {
+        const achIds = Array.from(new Set(results.map(r => r.achievementId).filter(Boolean)));
+        const achs = await models.Achievement.find({ _id: { $in: achIds } });
+        const achMap = new Map(achs.map(a => [a._id.toString(), normalizeDoc(a)]));
         for (const a of results) {
-          const ach = await models.Achievement.findById(a.achievementId);
-          a.achievement = normalizeDoc(ach);
+          a.achievement = achMap.get(a.achievementId) || null;
         }
       }
       return results;
@@ -612,15 +786,26 @@ export const db = {
       if (orderBy?.createdAt === 'desc') q = q.sort({ createdAt: -1 });
       const docs = await q.exec();
       const stories = normalizeDocs(docs);
+      if (stories.length === 0) return [];
+
+      const studentIds = Array.from(new Set(stories.map(s => s.studentId).filter(Boolean)));
+      const schIds = Array.from(new Set(stories.map(s => s.scholarshipId).filter(Boolean)));
+
+      const [users, schs] = await Promise.all([
+        include?.student && studentIds.length > 0
+          ? models.User.find({ _id: { $in: studentIds } })
+          : Promise.resolve([]),
+        include?.scholarship && schIds.length > 0
+          ? models.Scholarship.find({ _id: { $in: schIds } })
+          : Promise.resolve([])
+      ]);
+
+      const userMap = new Map(users.map(u => [u._id.toString(), normalizeDoc(u)]));
+      const schMap = new Map(schs.map(s => [s._id.toString(), normalizeDoc(s)]));
+
       for (const s of stories) {
-        if (include?.student) {
-          const st = await models.User.findById(s.studentId);
-          s.student = normalizeDoc(st);
-        }
-        if (include?.scholarship) {
-          const sch = await models.Scholarship.findById(s.scholarshipId);
-          s.scholarship = normalizeDoc(sch);
-        }
+        if (include?.student) s.student = userMap.get(s.studentId) || null;
+        if (include?.scholarship) s.scholarship = schMap.get(s.scholarshipId) || null;
       }
       return stories;
     },
@@ -657,12 +842,12 @@ export const db = {
       if (take) q = q.limit(take);
       const docs = await q.exec();
       const logs = normalizeDocs(docs);
-      if (include?.user) {
+      if (include?.user && logs.length > 0) {
+        const userIds = Array.from(new Set(logs.map(l => l.userId).filter(Boolean)));
+        const users = await models.User.find({ _id: { $in: userIds } });
+        const userMap = new Map(users.map(u => [u._id.toString(), normalizeDoc(u)]));
         for (const l of logs) {
-          if (l.userId) {
-            const u = await models.User.findById(l.userId);
-            l.user = normalizeDoc(u);
-          }
+          l.user = userMap.get(l.userId) || null;
         }
       }
       return logs;
@@ -673,6 +858,31 @@ export const db = {
     },
     async count(args: any = {}) {
       return models.AuditLog.countDocuments(args.where || {});
+    }
+  },
+
+  plannerTask: {
+    async findMany({ where, orderBy }: any = {}) {
+      let q = models.PlannerTask.find(where || {});
+      if (orderBy?.dueDate === 'asc') q = q.sort({ dueDate: 1 });
+      else if (orderBy?.createdAt === 'desc') q = q.sort({ createdAt: -1 });
+      const docs = await q.exec();
+      return normalizeDocs(docs);
+    },
+    async findUnique({ where }: any) {
+      const doc = await models.PlannerTask.findById(where.id);
+      return normalizeDoc(doc);
+    },
+    async create({ data }: any) {
+      const doc = await models.PlannerTask.create(data);
+      return normalizeDoc(doc);
+    },
+    async update({ where, data }: any) {
+      const doc = await models.PlannerTask.findByIdAndUpdate(where.id, data, { new: true });
+      return normalizeDoc(doc);
+    },
+    async delete({ where }: any) {
+      await models.PlannerTask.findByIdAndDelete(where.id);
     }
   }
 };

@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.js';
 import { api } from '../api/index.js';
 import { Application, Scholarship, Achievement, RoadmapData } from '../types/index.js';
 import { ReadinessRing } from '../components/ReadinessRing.js';
 import { DeadlineBadge } from '../components/DeadlineBadge.js';
+import { ScholarshipMatchSimulator } from '../components/ScholarshipMatchSimulator.js';
+import { SmartWorkloadPlanner } from '../components/SmartWorkloadPlanner.js';
 import {
   GraduationCap,
   Sparkles,
@@ -24,7 +27,11 @@ import {
   FolderCheck,
   User,
   Plus,
-  MessageSquare
+  MessageSquare,
+  Upload,
+  Sliders,
+  ListChecks,
+  Target
 } from 'lucide-react';
 
 export const StudentDashboard: React.FC = () => {
@@ -35,6 +42,9 @@ export const StudentDashboard: React.FC = () => {
   const [roadmap, setRoadmap] = useState<RoadmapData | null>(null);
   const [achievements, setAchievements] = useState<Achievement[]>([]);
   const [loading, setLoading] = useState(true);
+
+  // Active view tab: OVERVIEW | PLANNER | SIMULATOR
+  const [dashboardTab, setDashboardTab] = useState<'OVERVIEW' | 'PLANNER' | 'SIMULATOR'>('OVERVIEW');
 
   // Profile Edit modal
   const [showEditProfile, setShowEditProfile] = useState(false);
@@ -72,6 +82,17 @@ export const StudentDashboard: React.FC = () => {
   useEffect(() => {
     loadData();
   }, [user]);
+
+  useEffect(() => {
+    if (showEditProfile) {
+      document.body.classList.add('modal-open');
+    } else {
+      document.body.classList.remove('modal-open');
+    }
+    return () => {
+      document.body.classList.remove('modal-open');
+    };
+  }, [showEditProfile]);
 
   const handleProfileSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -147,10 +168,19 @@ export const StudentDashboard: React.FC = () => {
           <div className="text-[11px] text-slate-700 dark:text-slate-300 font-bold mt-1">Saved for review</div>
         </div>
 
-        <div className="grey-box bg-[#EEF2F6] dark:bg-[#1E293B] p-5 rounded-2xl border border-slate-300 dark:border-slate-700 shadow-xs">
-          <div className="metric-label text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">Document Vault</div>
-          <h3 className="metric-number text-2xl font-black text-[#0A192F] dark:text-white mt-1">{dashboardData?.stats?.documentsCount || 0}</h3>
-          <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold mt-1">Verified & Reusable</div>
+        <div className="grey-box bg-[#EEF2F6] dark:bg-[#1E293B] p-5 rounded-2xl border border-slate-300 dark:border-slate-700 shadow-xs flex flex-col justify-between">
+          <div>
+            <div className="metric-label text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">Document Vault</div>
+            <h3 className="metric-number text-2xl font-black text-[#0A192F] dark:text-white mt-1">{dashboardData?.stats?.documentsCount || 0}</h3>
+            <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold mt-1">Verified &amp; Reusable</div>
+          </div>
+          <Link
+            to="/documents"
+            className="mt-2.5 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-2xs transition-colors cursor-pointer"
+          >
+            <Upload className="w-3.5 h-3.5" />
+            <span>Upload from PC</span>
+          </Link>
         </div>
 
         <div className="grey-box bg-[#EEF2F6] dark:bg-[#1E293B] p-5 rounded-2xl border border-slate-300 dark:border-slate-700 shadow-xs">
@@ -159,6 +189,95 @@ export const StudentDashboard: React.FC = () => {
           <div className="text-[11px] text-amber-600 dark:text-amber-400 font-bold mt-1">Progression Milestones</div>
         </div>
       </div>
+
+      {/* View Switcher Navigation Bar */}
+      <div className="flex items-center gap-2 border-b border-slate-300 dark:border-slate-700 pb-3 flex-wrap">
+        <button
+          type="button"
+          onClick={() => setDashboardTab('OVERVIEW')}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+            dashboardTab === 'OVERVIEW'
+              ? 'bg-blue-600 text-white shadow-xs'
+              : 'bg-[#EEF2F6] dark:bg-[#1E293B] border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-[#0A192F] dark:hover:text-white'
+          }`}
+        >
+          <TrendingUp className="w-4 h-4" />
+          <span>Dashboard Overview</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setDashboardTab('PLANNER')}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+            dashboardTab === 'PLANNER'
+              ? 'bg-blue-600 text-white shadow-xs'
+              : 'bg-[#EEF2F6] dark:bg-[#1E293B] border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-[#0A192F] dark:hover:text-white'
+          }`}
+        >
+          <ListChecks className="w-4 h-4 text-rose-500" />
+          <span>Smart Workload Planner</span>
+          <span className="px-2 py-0.5 rounded-full text-[10px] bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 font-black">
+            Action Plan
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setDashboardTab('SIMULATOR')}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+            dashboardTab === 'SIMULATOR'
+              ? 'bg-blue-600 text-white shadow-xs'
+              : 'bg-[#EEF2F6] dark:bg-[#1E293B] border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-[#0A192F] dark:hover:text-white'
+          }`}
+        >
+          <Sliders className="w-4 h-4 text-blue-500" />
+          <span>Match Simulator</span>
+          <span className="px-2 py-0.5 rounded-full text-[10px] bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300 font-black">
+            Scenario Engine
+          </span>
+        </button>
+      </div>
+
+      {/* Tab View: Planner */}
+      {dashboardTab === 'PLANNER' && (
+        <SmartWorkloadPlanner onPlanUpdated={loadData} />
+      )}
+
+      {/* Tab View: Simulator */}
+      {dashboardTab === 'SIMULATOR' && (
+        <ScholarshipMatchSimulator profile={user?.studentProfile} onGoalSaved={refreshUser} />
+      )}
+
+      {/* Tab View: Overview */}
+      {dashboardTab === 'OVERVIEW' && (
+        <div className="space-y-8">
+          {/* Workload Planner Component */}
+          <SmartWorkloadPlanner onPlanUpdated={loadData} />
+
+          {/* Interactive Match Simulator CTA Banner */}
+          <div className="bg-[#EEF2F6] dark:bg-[#1E293B] border border-slate-300 dark:border-slate-700 rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
+            <div className="space-y-1.5 max-w-xl">
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-xs font-bold">
+                <Sliders className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                <span>What-If Projections</span>
+              </div>
+              <h3 className="text-lg font-black text-[#0A192F] dark:text-white">
+                Wondering which scholarships unlock if you raise your CGPA or IELTS?
+              </h3>
+              <p className="text-xs text-slate-700 dark:text-slate-300 font-medium leading-relaxed">
+                Use the Scholarship Match Simulator to test higher credentials, analyze specific barrier requirements, and project newly accessible opportunities in real time.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setDashboardTab('SIMULATOR')}
+              className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-2xs transition-colors flex-shrink-0 cursor-pointer"
+            >
+              <span>Launch Match Simulator</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
 
       {/* Main Grid: Applications & Deadlines vs Roadmap & Matches */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
@@ -437,11 +556,22 @@ export const StudentDashboard: React.FC = () => {
           </div>
         </div>
       </div>
+    </div>
+  )}
 
       {/* Edit Profile Modal */}
-      {showEditProfile && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-[#F8FAFC] dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-4 shadow-2xl border border-slate-200/90 dark:border-slate-800 max-h-[90vh] overflow-y-auto">
+      {showEditProfile && createPortal(
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowEditProfile(false);
+          }}
+          className="fixed inset-0 top-0 left-0 w-screen h-screen z-[99999] flex items-center justify-center p-4 bg-[#050811]/98 backdrop-blur-2xl animate-in fade-in duration-200"
+        >
+          <div
+            className="bg-[#F8FAFC] dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-4 shadow-2xl border border-slate-200/90 dark:border-slate-800 max-h-[90vh] overflow-y-auto"
+            role="dialog"
+            aria-modal="true"
+          >
             <h2 className="text-xl font-black text-[#0A192F] dark:text-white">Edit Academic Profile</h2>
             <form onSubmit={handleProfileSubmit} className="space-y-4 text-xs">
               <div>
@@ -550,7 +680,8 @@ export const StudentDashboard: React.FC = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

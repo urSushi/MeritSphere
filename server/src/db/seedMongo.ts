@@ -6,6 +6,7 @@ import {
   Country,
   University,
   Scholarship,
+  Application,
   DocumentType,
   DocumentModel,
   Notification,
@@ -18,7 +19,21 @@ import {
 export async function seedMongoDB() {
   const existingCount = await Scholarship.countDocuments();
   if (existingCount > 0) {
-    console.log(`[MongoDB] Database already seeded with ${existingCount} scholarships. Skipping full reseed.`);
+    await User.updateMany(
+      { email: 'alex@meritsphere.edu' },
+      { name: 'Usmaan Abdul Jaleel Shisha' }
+    );
+    console.log(`[MongoDB] Database already seeded with ${existingCount} scholarships. Verified demo student Usmaan Abdul Jaleel Shisha.`);
+    
+    // Check if university-specific scholarships are seeded
+    const uniScholarshipCount = await Scholarship.countDocuments({ isUniversitySpecific: true });
+    if (uniScholarshipCount < 10) {
+      console.log(`[MongoDB] Seeding dedicated University Scholarship Offers (found ${uniScholarshipCount})...`);
+      await seedDedicatedUniversityOffers();
+    }
+
+    // Ensure demo proposals and student applications exist
+    await seedDemoProposalsAndApplications();
     return;
   }
 
@@ -31,7 +46,7 @@ export async function seedMongoDB() {
 
   // 1. Create Default Users
   const studentUser = await User.create({
-    name: 'Alex Rivera',
+    name: 'Usmaan Abdul Jaleel Shisha',
     email: 'alex@meritsphere.edu',
     passwordHash: studentHash,
     role: 'STUDENT',
@@ -110,16 +125,21 @@ export async function seedMongoDB() {
   const universitiesData = [
     { countryId: countryMap['CA']._id, name: 'University of Toronto', city: 'Toronto', worldRanking: 21, website: 'https://www.utoronto.ca' },
     { countryId: countryMap['CA']._id, name: 'McGill University', city: 'Montreal', worldRanking: 30, website: 'https://www.mcgill.ca' },
+    { countryId: countryMap['CA']._id, name: 'University of British Columbia (UBC)', city: 'Vancouver', worldRanking: 34, website: 'https://www.ubc.ca' },
     { countryId: countryMap['US']._id, name: 'Stanford University', city: 'Stanford, CA', worldRanking: 3, website: 'https://www.stanford.edu' },
     { countryId: countryMap['US']._id, name: 'Harvard University', city: 'Cambridge, MA', worldRanking: 4, website: 'https://www.harvard.edu' },
+    { countryId: countryMap['US']._id, name: 'Massachusetts Institute of Technology (MIT)', city: 'Cambridge, MA', worldRanking: 1, website: 'https://www.mit.edu' },
     { countryId: countryMap['UK']._id, name: 'University of Oxford', city: 'Oxford', worldRanking: 1, website: 'https://www.ox.ac.uk' },
     { countryId: countryMap['UK']._id, name: 'University of Cambridge', city: 'Cambridge', worldRanking: 2, website: 'https://www.cam.ac.uk' },
+    { countryId: countryMap['UK']._id, name: 'Imperial College London', city: 'London', worldRanking: 6, website: 'https://www.imperial.ac.uk' },
     { countryId: countryMap['DE']._id, name: 'Technical University of Munich (TUM)', city: 'Munich', worldRanking: 28, website: 'https://www.tum.de' },
     { countryId: countryMap['DE']._id, name: 'Heidelberg University', city: 'Heidelberg', worldRanking: 47, website: 'https://www.uni-heidelberg.de' },
     { countryId: countryMap['JP']._id, name: 'University of Tokyo', city: 'Tokyo', worldRanking: 23, website: 'https://www.u-tokyo.ac.jp' },
     { countryId: countryMap['KR']._id, name: 'Seoul National University', city: 'Seoul', worldRanking: 41, website: 'https://en.snu.ac.kr' },
     { countryId: countryMap['AU']._id, name: 'University of Melbourne', city: 'Melbourne', worldRanking: 14, website: 'https://www.unimelb.edu.au' },
+    { countryId: countryMap['AU']._id, name: 'Australian National University (ANU)', city: 'Canberra', worldRanking: 30, website: 'https://www.anu.edu.au' },
     { countryId: countryMap['CH']._id, name: 'ETH Zurich (Swiss Federal Institute of Technology)', city: 'Zurich', worldRanking: 7, website: 'https://ethz.ch' },
+    { countryId: countryMap['CH']._id, name: 'EPFL (École polytechnique fédérale de Lausanne)', city: 'Lausanne', worldRanking: 36, website: 'https://www.epfl.ch' },
     { countryId: countryMap['FR']._id, name: 'Sorbonne University / École Polytechnique', city: 'Paris', worldRanking: 59, website: 'https://www.sorbonne-universite.fr' },
     { countryId: countryMap['SE']._id, name: 'KTH Royal Institute of Technology', city: 'Stockholm', worldRanking: 73, website: 'https://www.kth.se' },
     { countryId: countryMap['SG']._id, name: 'National University of Singapore (NUS)', city: 'Singapore', worldRanking: 8, website: 'https://nus.edu.sg' },
@@ -559,5 +579,523 @@ export async function seedMongoDB() {
     link: '/scholarships'
   });
 
+  // Seed dedicated university offers
+  await seedDedicatedUniversityOffers();
+
+  // Seed demo pending proposals and student applications for admin & provider flows
+  await seedDemoProposalsAndApplications();
+
   console.log('[MongoDB] Completed full enterprise seed successfully.');
+}
+
+export async function seedDedicatedUniversityOffers() {
+  const provider = await ProviderProfile.findOne();
+  if (!provider) {
+    console.warn('[MongoDB] No provider found for university offers seed.');
+    return;
+  }
+
+  // Ensure countries
+  const countries = await Country.find();
+  const cMap: Record<string, any> = {};
+  countries.forEach(c => (cMap[c.code] = c));
+
+  // Universities to ensure
+  const requiredUnis = [
+    { countryCode: 'UK', name: 'University of Oxford', city: 'Oxford', worldRanking: 1, website: 'https://www.ox.ac.uk' },
+    { countryCode: 'UK', name: 'University of Cambridge', city: 'Cambridge', worldRanking: 2, website: 'https://www.cam.ac.uk' },
+    { countryCode: 'UK', name: 'Imperial College London', city: 'London', worldRanking: 6, website: 'https://www.imperial.ac.uk' },
+    { countryCode: 'US', name: 'Stanford University', city: 'Stanford, CA', worldRanking: 3, website: 'https://www.stanford.edu' },
+    { countryCode: 'US', name: 'Harvard University', city: 'Cambridge, MA', worldRanking: 4, website: 'https://www.harvard.edu' },
+    { countryCode: 'US', name: 'Massachusetts Institute of Technology (MIT)', city: 'Cambridge, MA', worldRanking: 1, website: 'https://www.mit.edu' },
+    { countryCode: 'CA', name: 'University of Toronto', city: 'Toronto', worldRanking: 21, website: 'https://www.utoronto.ca' },
+    { countryCode: 'CA', name: 'McGill University', city: 'Montreal', worldRanking: 30, website: 'https://www.mcgill.ca' },
+    { countryCode: 'CA', name: 'University of British Columbia (UBC)', city: 'Vancouver', worldRanking: 34, website: 'https://www.ubc.ca' },
+    { countryCode: 'CH', name: 'ETH Zurich (Swiss Federal Institute of Technology)', city: 'Zurich', worldRanking: 7, website: 'https://ethz.ch' },
+    { countryCode: 'CH', name: 'EPFL (École polytechnique fédérale de Lausanne)', city: 'Lausanne', worldRanking: 36, website: 'https://www.epfl.ch' },
+    { countryCode: 'AU', name: 'University of Melbourne', city: 'Melbourne', worldRanking: 14, website: 'https://www.unimelb.edu.au' },
+    { countryCode: 'AU', name: 'Australian National University (ANU)', city: 'Canberra', worldRanking: 30, website: 'https://www.anu.edu.au' },
+    { countryCode: 'DE', name: 'Technical University of Munich (TUM)', city: 'Munich', worldRanking: 28, website: 'https://www.tum.de' },
+    { countryCode: 'DE', name: 'Heidelberg University', city: 'Heidelberg', worldRanking: 47, website: 'https://www.uni-heidelberg.de' },
+    { countryCode: 'SG', name: 'National University of Singapore (NUS)', city: 'Singapore', worldRanking: 8, website: 'https://nus.edu.sg' },
+    { countryCode: 'JP', name: 'University of Tokyo', city: 'Tokyo', worldRanking: 23, website: 'https://www.u-tokyo.ac.jp' }
+  ];
+
+  const uniMap: Record<string, any> = {};
+  for (const uData of requiredUnis) {
+    let u = await University.findOne({ name: uData.name });
+    if (!u) {
+      const country = cMap[uData.countryCode];
+      if (country) {
+        u = await University.create({
+          countryId: country._id,
+          name: uData.name,
+          city: uData.city,
+          worldRanking: uData.worldRanking,
+          website: uData.website
+        });
+      }
+    }
+    if (u) {
+      uniMap[uData.name] = u;
+    }
+  }
+
+  // Update existing Pearson scholarship if present
+  await Scholarship.updateMany(
+    { title: { $regex: /Lester B\. Pearson/i } },
+    { isUniversitySpecific: true }
+  );
+
+  const now = new Date();
+  const daysFromNow = (days: number) => new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
+
+  const universityOffers = [
+    {
+      universityName: 'University of Oxford',
+      title: 'Clarendon Fund Graduate Scholarship',
+      description: 'Oxford\'s flagship university endowment granting over 200 fully-funded graduate awards annually across all degree subjects. Covers all course tuition fees and generous living allowance with no separate application needed.',
+      amount: 'Full Tuition + GBP 18,622/yr Living Stipend',
+      fundingType: 'Full',
+      degreeLevel: 'Masters, PhD',
+      fieldOfStudy: 'All Fields',
+      minGpa: 3.70,
+      minIelts: 7.5,
+      minToefl: 110,
+      eligibleCountries: 'All International Applicants',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(45),
+      isVerified: true,
+      officialLink: 'https://www.ox.ac.uk/clarendon',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'University of Cambridge',
+      title: 'Gates Cambridge Scholarship',
+      description: 'The premier Cambridge international postgraduate endowment established by the Bill and Melinda Gates Foundation. Covers the full cost of studying at Cambridge including maintenance, airfare, and academic funding.',
+      amount: 'Full Tuition + GBP 20,000/yr Maintenance + Airfare',
+      fundingType: 'Full',
+      degreeLevel: 'Masters, PhD',
+      fieldOfStudy: 'All Fields',
+      minGpa: 3.80,
+      minIelts: 7.5,
+      minToefl: 110,
+      eligibleCountries: 'All Citizens Outside the United Kingdom',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(55),
+      isVerified: true,
+      officialLink: 'https://www.gatescambridge.org',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'Imperial College London',
+      title: 'Imperial College President\'s PhD Scholarships',
+      description: 'Imperial College London\'s most prestigious doctoral award providing 50 outstanding research scholars per year with full tuition waivers, a living stipend of GBP 25,150 per annum, and an annual consumables fund.',
+      amount: 'Full Tuition + GBP 25,150/yr Stipend + Consumables Grant',
+      fundingType: 'Full',
+      degreeLevel: 'PhD',
+      fieldOfStudy: 'Science, Engineering, Medicine, Business',
+      minGpa: 3.85,
+      minIelts: 7.0,
+      minToefl: 100,
+      eligibleCountries: 'All International & Domestic Candidates',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(60),
+      isVerified: true,
+      officialLink: 'https://www.imperial.ac.uk/study/fees-and-funding/postgraduate-doctoral/grants-and-fellowships/presidents-phd/',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'Stanford University',
+      title: 'Knight-Hennessy Scholars Program',
+      description: 'Stanford\'s premier multidisciplinary leadership endowment. Fully funds up to 3 years of graduate education across all seven Stanford schools with dedicated leadership development curriculum.',
+      amount: 'Full Tuition + Living Stipend + Academic Travel Grant ($95,000/yr)',
+      fundingType: 'Full',
+      degreeLevel: 'Masters, PhD',
+      fieldOfStudy: 'All Fields',
+      minGpa: 3.75,
+      minIelts: 7.5,
+      minToefl: 105,
+      eligibleCountries: 'All Citizens Globally',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(70),
+      isVerified: true,
+      officialLink: 'https://knight-hennessy.stanford.edu',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'Harvard University',
+      title: 'Harvard University Presidential Fellowship',
+      description: 'Harvard\'s flagship institutional research award granting full tuition relief and stipend packages for exceptional doctoral candidates entering the Graduate School of Arts and Sciences.',
+      amount: 'Full Tuition + USD 45,000/yr Living Stipend + Health Coverage',
+      fundingType: 'Full',
+      degreeLevel: 'PhD, Masters',
+      fieldOfStudy: 'All Fields',
+      minGpa: 3.80,
+      minIelts: 7.5,
+      minToefl: 105,
+      eligibleCountries: 'All Nationalities',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(50),
+      isVerified: true,
+      officialLink: 'https://gsas.harvard.edu/financial-support',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'Massachusetts Institute of Technology (MIT)',
+      title: 'MIT Presidential Graduate Fellowship',
+      description: 'Endowed by MIT\'s Office of the President, this fellowship is awarded to the most outstanding incoming graduate students across engineering, science, and computing disciplines.',
+      amount: '100% Tuition + USD 44,000/yr Stipend + Health Insurance',
+      fundingType: 'Full',
+      degreeLevel: 'PhD, Masters',
+      fieldOfStudy: 'Engineering, Computing, Natural Sciences',
+      minGpa: 3.85,
+      minIelts: 7.5,
+      minToefl: 100,
+      eligibleCountries: 'All International & Domestic Applicants',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(65),
+      isVerified: true,
+      officialLink: 'https://odge.mit.edu/finances/fellowships/presidential/',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'McGill University',
+      title: 'McCall MacBain Scholarships at McGill',
+      description: 'Canada\'s premier comprehensive leadership-driven scholarship for Master\'s and professional degrees across 150+ programs at McGill University in Montreal.',
+      amount: 'Full Tuition & Fees + CAD $2,000/mo Living Stipend',
+      fundingType: 'Full',
+      degreeLevel: 'Masters',
+      fieldOfStudy: 'All Fields',
+      minGpa: 3.50,
+      minIelts: 7.0,
+      minToefl: 100,
+      eligibleCountries: 'All International & Canadian Applicants',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(50),
+      isVerified: true,
+      officialLink: 'https://mccallmacbainscholars.org',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'University of British Columbia (UBC)',
+      title: 'UBC International Major Entrance Scholarship (IMES)',
+      description: 'UBC\'s flagship entrance award recognizing high-achieving international scholars entering undergraduate programs in Vancouver and Okanagan campuses.',
+      amount: 'Up to CAD $25,000/yr (Renewable for 4 Years)',
+      fundingType: 'Partial',
+      degreeLevel: 'Bachelors',
+      fieldOfStudy: 'All Fields',
+      minGpa: 3.60,
+      minIelts: 6.5,
+      minToefl: 90,
+      eligibleCountries: 'International Students (Study Permit Holders)',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(45),
+      isVerified: true,
+      officialLink: 'https://you.ubc.ca/financial-planning/scholarships-awards-international-students/',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'ETH Zurich (Swiss Federal Institute of Technology)',
+      title: 'ETH Zurich Excellence Scholarship & Opportunity Programme (ESOP)',
+      description: 'ETH Zurich directly funds outstanding Master\'s students with complete study and living cost stipends alongside direct faculty mentorship and lab placement.',
+      amount: 'CHF 12,000/semester + Full Tuition Waiver (CHF 24,000/yr)',
+      fundingType: 'Full',
+      degreeLevel: 'Masters',
+      fieldOfStudy: 'Engineering, Natural Sciences, Mathematics, Architecture',
+      minGpa: 3.80,
+      minIelts: 7.0,
+      minToefl: 100,
+      eligibleCountries: 'All International & Swiss Students',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(35),
+      isVerified: true,
+      officialLink: 'https://ethz.ch/students/en/studies/financial/scholarships/excellence-scholarships.html',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'EPFL (École polytechnique fédérale de Lausanne)',
+      title: 'EPFL Excellence Fellowships for Master\'s Studies',
+      description: 'Awarded directly by EPFL to candidates possessing remarkable academic records entering specialized engineering, computer science, and life sciences Master\'s programs.',
+      amount: 'CHF 10,000/semester (CHF 32,000 to CHF 40,000 Total Award)',
+      fundingType: 'Full',
+      degreeLevel: 'Masters',
+      fieldOfStudy: 'Computer Science, Engineering, Basic Sciences',
+      minGpa: 3.70,
+      minIelts: 7.0,
+      minToefl: 100,
+      eligibleCountries: 'All International Applicants',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(40),
+      isVerified: true,
+      officialLink: 'https://www.epfl.ch/education/master/excellence-fellowships/',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'University of Melbourne',
+      title: 'Melbourne Graduate Research Scholarship',
+      description: 'University of Melbourne\'s premier institutional research grant awarding full fee offsets and bi-weekly living allowances for Masters by Research and PhD scholars.',
+      amount: '100% Tuition Fee Remission + AUD $37,000/yr Living Allowance',
+      fundingType: 'Full',
+      degreeLevel: 'Masters, PhD',
+      fieldOfStudy: 'All Research Disciplines',
+      minGpa: 3.60,
+      minIelts: 7.0,
+      minToefl: 94,
+      eligibleCountries: 'Domestic & International Students',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(55),
+      isVerified: true,
+      officialLink: 'https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'Australian National University (ANU)',
+      title: 'ANU Chancellor\'s International Scholarship',
+      description: 'Direct institutional scholarship from ANU honoring high-achieving international applicants across undergraduate and postgraduate coursework programs in Canberra.',
+      amount: '25% to 50% Tuition Fee Reduction for Entire Program Duration',
+      fundingType: 'Partial',
+      degreeLevel: 'Bachelors, Masters',
+      fieldOfStudy: 'All Disciplines',
+      minGpa: 3.50,
+      minIelts: 6.5,
+      minToefl: 80,
+      eligibleCountries: 'All International Applicants',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(60),
+      isVerified: true,
+      officialLink: 'https://www.anu.edu.au/study/scholarships/find-a-scholarship/anu-chancellors-international-scholarship',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'Technical University of Munich (TUM)',
+      title: 'TUM International Student Merit Scholarship',
+      description: 'Direct financial support from Technical University of Munich\'s foundation for enrolled international students demonstrating academic distinction and financial need.',
+      amount: 'EUR 1,500/semester Institutional Grant',
+      fundingType: 'Partial',
+      degreeLevel: 'Bachelors, Masters',
+      fieldOfStudy: 'Engineering, Informatics, Natural Sciences, Life Sciences',
+      minGpa: 3.40,
+      minIelts: 6.5,
+      minToefl: 88,
+      eligibleCountries: 'All Non-EU/EEA International Students',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(70),
+      isVerified: true,
+      officialLink: 'https://www.tum.de/en/studies/fees-and-financial-aid/scholarships/tum-scholarships',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'Heidelberg University',
+      title: 'Heidelberg University Amirana Scholarship',
+      description: 'Institutional scholarship directly funded by Heidelberg University supporting promising international students in medicine, dentistry, and natural sciences.',
+      amount: 'Full Study Fees + EUR 800/mo Living Support',
+      fundingType: 'Full',
+      degreeLevel: 'Masters, PhD',
+      fieldOfStudy: 'Medicine, Biology, Physics, Chemistry',
+      minGpa: 3.50,
+      minIelts: 6.5,
+      minToefl: 90,
+      eligibleCountries: 'International Candidates from Developing Nations',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(80),
+      isVerified: true,
+      officialLink: 'https://www.uni-heidelberg.de/en/study/financial-support/scholarships',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'National University of Singapore (NUS)',
+      title: 'NUS President\'s Graduate Fellowship',
+      description: 'The most prestigious research fellowship at NUS, awarded to doctoral candidates showing exceptional academic ability and research potential.',
+      amount: 'Full Tuition + SGD 4,000/mo Stipend + Airfare + Settling Allowance',
+      fundingType: 'Full',
+      degreeLevel: 'PhD',
+      fieldOfStudy: 'All Research Disciplines',
+      minGpa: 3.80,
+      minIelts: 7.0,
+      minToefl: 100,
+      eligibleCountries: 'All Nationalities',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(50),
+      isVerified: true,
+      officialLink: 'https://nusgs.nus.edu.sg/scholarships/presidents-graduate-fellowship/',
+      isUniversitySpecific: true
+    },
+    {
+      universityName: 'University of Tokyo',
+      title: 'UTokyo Special Scholarship for International Students (Todai Fellowship)',
+      description: 'Awarded by the University of Tokyo to outstanding international students admitted to doctoral courses in science, engineering, and information studies.',
+      amount: 'JPY 200,000/mo Research Grant for Up to 3 Years',
+      fundingType: 'Full',
+      degreeLevel: 'PhD',
+      fieldOfStudy: 'Science, Engineering, Interdisciplinary Information',
+      minGpa: 3.60,
+      minIelts: 6.5,
+      minToefl: 90,
+      eligibleCountries: 'International Students',
+      requiredDocuments: 'TRANSCRIPT,LOR,SOP,CV',
+      applicationDeadline: daysFromNow(65),
+      isVerified: true,
+      officialLink: 'https://www.u-tokyo.ac.jp/en/prospective-students/fellowship.html',
+      isUniversitySpecific: true
+    }
+  ];
+
+  for (const offer of universityOffers) {
+    const uni = uniMap[offer.universityName];
+    if (!uni) continue;
+
+    const existing = await Scholarship.findOne({ title: offer.title });
+    if (!existing) {
+      await Scholarship.create({
+        providerId: provider._id,
+        universityId: uni._id,
+        title: offer.title,
+        description: offer.description,
+        amount: offer.amount,
+        fundingType: offer.fundingType,
+        degreeLevel: offer.degreeLevel,
+        fieldOfStudy: offer.fieldOfStudy,
+        minGpa: offer.minGpa,
+        minIelts: offer.minIelts,
+        minToefl: offer.minToefl,
+        eligibleCountries: offer.eligibleCountries,
+        requiredDocuments: offer.requiredDocuments,
+        applicationDeadline: offer.applicationDeadline,
+        isVerified: offer.isVerified,
+        officialLink: offer.officialLink,
+        isUniversitySpecific: true
+      });
+    } else {
+      await Scholarship.findByIdAndUpdate(existing._id, {
+        isUniversitySpecific: true,
+        universityId: uni._id
+      });
+    }
+  }
+
+  const finalCount = await Scholarship.countDocuments({ isUniversitySpecific: true });
+  console.log(`[MongoDB] University Scholarship Offers seeded successfully (Total: ${finalCount}).`);
+}
+
+export async function seedDemoProposalsAndApplications() {
+  // 1. Ensure all existing scholarships have approvalStatus
+  await Scholarship.updateMany(
+    { $or: [{ approvalStatus: { $exists: false } }, { approvalStatus: null }] },
+    { approvalStatus: 'APPROVED' }
+  );
+
+  const provider = (await ProviderProfile.findOne({ email: 'contact@daad.de' })) || (await ProviderProfile.findOne());
+  if (provider) {
+    // 2. Ensure at least one pending proposal exists so Admin can test approval/decline
+    const pendingExists = await Scholarship.findOne({ approvalStatus: 'PENDING' });
+    if (!pendingExists) {
+      const now = new Date();
+      await Scholarship.create({
+        providerId: provider._id,
+        title: 'DAAD In-Country Postgraduate Research Grant (2026-2027)',
+        description: 'Targeted institutional fellowship proposed by DAAD offering full tuition offsets and living allowance for Master\'s and PhD research scholars. Awaiting Administrative vetting and approval before publishing to catalog.',
+        amount: 'EUR 14,400/yr + Research Travel Subsidy',
+        fundingType: 'Full',
+        degreeLevel: 'Masters, PhD',
+        fieldOfStudy: 'Sustainable Development, Engineering, Environmental Science',
+        minGpa: 3.40,
+        minIelts: 6.5,
+        minToefl: 90,
+        eligibleCountries: 'Sub-Saharan Africa, South Asia, Partner Countries',
+        requiredDocuments: 'TRANSCRIPT,CV,SOP,LOR',
+        applicationDeadline: new Date(now.getTime() + 60 * 24 * 60 * 60 * 1000),
+        isVerified: false,
+        approvalStatus: 'PENDING',
+        adminRemarks: '',
+        officialLink: 'https://www.daad.de',
+        isUniversitySpecific: false
+      });
+      console.log('[MongoDB] Seeded demo pending scholarship proposal for Admin review.');
+    }
+  }
+
+  // 3. Ensure student applications exist for demo student
+  const student = await User.findOne({ email: 'alex@meritsphere.edu' });
+  if (student) {
+    const appsCount = await Application.countDocuments({ studentId: student._id });
+    if (appsCount === 0) {
+      const approvedSchs = await Scholarship.find({ approvalStatus: 'APPROVED' }).limit(3);
+      if (approvedSchs.length >= 2) {
+        await Application.create([
+          {
+            studentId: student._id,
+            scholarshipId: approvedSchs[0]._id,
+            applicationDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+            status: 'Under Review',
+            remarks: 'Strong candidate profile; GPA 3.85 with verified IELTS 7.5.',
+            readinessScore: 92
+          },
+          {
+            studentId: student._id,
+            scholarshipId: approvedSchs[1]._id,
+            applicationDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+            status: 'Applied',
+            remarks: 'Application submitted with certified SOP and transcripts.',
+            readinessScore: 85
+          }
+        ]);
+        if (approvedSchs[2]) {
+          await Application.create({
+            studentId: student._id,
+            scholarshipId: approvedSchs[2]._id,
+            applicationDate: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
+            status: 'Shortlisted',
+            remarks: 'Selected for stage 2 faculty interview.',
+            readinessScore: 98
+          });
+        }
+        console.log('[MongoDB] Seeded demo applications for student Usmaan Abdul Jaleel Shisha.');
+      }
+    }
+
+    // 4. Ensure demo verified documents exist in student Document Vault
+    const docCount = await DocumentModel.countDocuments({ userId: student._id });
+    if (docCount === 0) {
+      const transcriptType = await DocumentType.findOne({ code: 'TRANSCRIPT' });
+      const cvType = await DocumentType.findOne({ code: 'CV' });
+      const sopType = await DocumentType.findOne({ code: 'SOP' });
+
+      if (transcriptType && cvType && sopType) {
+        await DocumentModel.create([
+          {
+            userId: student._id,
+            docTypeId: transcriptType._id,
+            title: 'Certified Undergraduate Academic Transcript',
+            filePath: '/uploads/official_transcript_usmaan_shisha.pdf',
+            fileName: 'Official_Transcript_Usmaan_Shisha.pdf',
+            fileSize: 1548200,
+            uploadDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+            isVerified: true
+          },
+          {
+            userId: student._id,
+            docTypeId: cvType._id,
+            title: 'Curriculum Vitae & Research Experience (2026)',
+            filePath: '/uploads/academic_cv_usmaan_shisha.pdf',
+            fileName: 'Academic_CV_Usmaan_Shisha.pdf',
+            fileSize: 842100,
+            uploadDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+            isVerified: true
+          },
+          {
+            userId: student._id,
+            docTypeId: sopType._id,
+            title: 'Statement of Purpose - Master of Science in AI',
+            filePath: '/uploads/statement_of_purpose_usmaan_shisha.pdf',
+            fileName: 'Statement_of_Purpose_Usmaan_Shisha.pdf',
+            fileSize: 524300,
+            uploadDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+            isVerified: true
+          }
+        ]);
+        console.log('[MongoDB] Seeded demo verified documents for student Usmaan Abdul Jaleel Shisha.');
+      }
+    }
+  }
 }

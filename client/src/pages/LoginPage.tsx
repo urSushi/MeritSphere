@@ -30,7 +30,7 @@ const DEMO_ACCOUNTS: DemoAccount[] = [
   {
     role: 'STUDENT',
     title: 'Student Account',
-    name: 'Alex Rivera',
+    name: 'Usmaan Abdul Jaleel Shisha',
     email: 'alex@meritsphere.edu',
     pass: 'alex123',
     desc: 'Explore matched grants, readiness checklist, application tracker & document vault.',
@@ -254,8 +254,8 @@ export const LoginPage: React.FC = () => {
                   type="email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  placeholder="name@example.com"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0A192F] dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 font-semibold shadow-2xs"
+                  placeholder="Enter your email"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0A192F] dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 font-semibold shadow-2xs"
                 />
               </div>
             </div>
@@ -272,7 +272,7 @@ export const LoginPage: React.FC = () => {
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0A192F] dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 font-semibold shadow-2xs"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0A192F] dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 font-semibold shadow-2xs"
                 />
               </div>
             </div>

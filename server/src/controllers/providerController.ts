@@ -3,6 +3,8 @@ import prisma from '../db.js';
 import { AuthenticatedRequest } from '../middleware/authMiddleware.js';
 import { parseDeadline } from '../services/deadlineService.js';
 import { logActivity } from '../services/auditService.js';
+import { Notification, User } from '../models/index.js';
+import { cache } from '../services/cacheService.js';
 
 export async function getProviderDashboard(req: AuthenticatedRequest, res: Response) {
   try {
@@ -30,6 +32,10 @@ export async function getProviderDashboard(req: AuthenticatedRequest, res: Respo
 
     const totalScholarships = provider.scholarships.length;
     let totalApplications = 0;
+    let pendingCount = 0;
+    let approvedCount = 0;
+    let rejectedCount = 0;
+
     const statusCounts: Record<string, number> = {
       Applied: 0,
       'Under Review': 0,
@@ -40,6 +46,10 @@ export async function getProviderDashboard(req: AuthenticatedRequest, res: Respo
     };
 
     provider.scholarships.forEach((s: any) => {
+      if (s.approvalStatus === 'PENDING') pendingCount++;
+      else if (s.approvalStatus === 'REJECTED') rejectedCount++;
+      else approvedCount++;
+
       totalApplications += s.applications.length;
       s.applications.forEach((a: any) => {
         if (statusCounts[a.status] !== undefined) {
@@ -53,7 +63,12 @@ export async function getProviderDashboard(req: AuthenticatedRequest, res: Respo
       stats: {
         totalScholarships,
         totalApplications,
-        statusCounts
+        statusCounts,
+        proposalStats: {
+          pendingCount,
+          approvedCount,
+          rejectedCount
+        }
       }
     });
   } catch (error: any) {
@@ -138,22 +153,39 @@ export async function createScholarship(req: AuthenticatedRequest, res: Response
         eligibleCountries,
         requiredDocuments,
         applicationDeadline: new Date(applicationDeadline),
-        isVerified: provider.isVerified,
+        isVerified: false,
+        approvalStatus: 'PENDING',
+        adminRemarks: '',
         officialLink: officialLink || 'https://meritsphere.edu'
       }
     });
 
+    // Notify administrators of the new proposal
+    const adminUser = await User.findOne({ role: 'ADMIN' });
+    if (adminUser) {
+      await Notification.create({
+        userId: adminUser._id,
+        title: 'New Scholarship Proposal Awaiting Review',
+        message: `${provider.organizationName} submitted a new proposal: "${title}". Please review and approve or decline in the Admin section.`,
+        type: 'SYSTEM',
+        isRead: false,
+        link: '/admin'
+      });
+    }
+
     await logActivity(
       prisma,
       userId,
-      'SCHOLARSHIP_CREATED',
+      'SCHOLARSHIP_PROPOSED',
       'SCHOLARSHIP',
-      `Posted scholarship: ${title}`,
+      `Submitted scholarship proposal: ${title} (Awaiting Admin Review)`,
       scholarship.id
     );
 
+    cache.invalidatePrefix('scholarships');
+    cache.invalidatePrefix('uni_offers');
     return res.status(201).json({
-      message: 'Scholarship created successfully',
+      message: 'Scholarship proposal submitted successfully! It is now pending administrative review and will appear in the catalog once approved.',
       scholarship
     });
   } catch (error: any) {
@@ -185,14 +217,44 @@ export async function updateScholarship(req: AuthenticatedRequest, res: Response
         minGpa: req.body.minGpa ? parseFloat(req.body.minGpa) : undefined,
         minIelts: req.body.minIelts ? parseFloat(req.body.minIelts) : undefined,
         minToefl: req.body.minToefl ? parseInt(req.body.minToefl) : undefined,
-        applicationDeadline: req.body.applicationDeadline ? new Date(req.body.applicationDeadline) : undefined
+        applicationDeadline: req.body.applicationDeadline ? new Date(req.body.applicationDeadline) : undefined,
+        approvalStatus: 'PENDING',
+        isVerified: false,
+        adminRemarks: ''
       }
     });
 
-    return res.json({ message: 'Scholarship updated successfully', scholarship: updated });
+    // Notify administrators of the revised proposal
+    const adminUser = await User.findOne({ role: 'ADMIN' });
+    if (adminUser) {
+      await Notification.create({
+        userId: adminUser._id,
+        title: 'Scholarship Proposal Revised & Resubmitted',
+        message: `${provider.organizationName} updated and resubmitted proposal: "${updated.title}". Awaiting administrative review.`,
+        type: 'SYSTEM',
+        isRead: false,
+        link: '/admin'
+      });
+    }
+
+    await logActivity(
+      prisma,
+      userId,
+      'SCHOLARSHIP_RESUBMITTED',
+      'SCHOLARSHIP',
+      `Resubmitted revised scholarship proposal: ${updated.title} (Awaiting Admin Review)`,
+      updated.id
+    );
+
+    cache.invalidatePrefix('scholarships');
+    cache.invalidatePrefix('uni_offers');
+    return res.json({
+      message: 'Scholarship proposal revised and submitted for review! It will appear in the catalog once approved by an administrator.',
+      scholarship: updated
+    });
   } catch (error: any) {
     console.error('updateScholarship error:', error);
-    return res.status(500).json({ error: 'Failed to update scholarship' });
+    return res.status(500).json({ error: 'Failed to update scholarship proposal' });
   }
 }
 
@@ -209,6 +271,8 @@ export async function deleteScholarship(req: AuthenticatedRequest, res: Response
       where: { id, providerId: provider.id }
     });
 
+    cache.invalidatePrefix('scholarships');
+    cache.invalidatePrefix('uni_offers');
     return res.json({ message: 'Scholarship deleted successfully' });
   } catch (error: any) {
     console.error('deleteScholarship error:', error);

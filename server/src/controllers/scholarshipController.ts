@@ -6,9 +6,16 @@ import { checkEligibility } from '../services/eligibilityService.js';
 import { parseDeadline } from '../services/deadlineService.js';
 import { calculateReadiness } from '../services/readinessService.js';
 import { logActivity } from '../services/auditService.js';
+import { cache } from '../services/cacheService.js';
 
 export async function getScholarships(req: AuthenticatedRequest, res: Response) {
   try {
+    const isPublicQuery = !req.user || req.user.role !== 'STUDENT';
+    const cacheKey = isPublicQuery ? `scholarships:${JSON.stringify(req.query)}` : null;
+    if (cacheKey) {
+      const cached = cache.get<any>(cacheKey);
+      if (cached) return res.json(cached);
+    }
     const {
       search,
       country,
@@ -17,10 +24,19 @@ export async function getScholarships(req: AuthenticatedRequest, res: Response) 
       fieldOfStudy,
       minGpa,
       urgentOnly,
+      isUniversitySpecific,
       sort = 'deadline'
     } = req.query;
 
     const whereClause: any = {};
+
+    if (req.user?.role !== 'ADMIN') {
+      whereClause.approvalStatus = 'APPROVED';
+    }
+
+    if (isUniversitySpecific === 'true') {
+      whereClause.isUniversitySpecific = true;
+    }
 
     if (search && typeof search === 'string') {
       const q = search.trim();
@@ -103,10 +119,16 @@ export async function getScholarships(req: AuthenticatedRequest, res: Response) 
       ? enriched.filter(s => s.deadlineInfo.urgency === 'CRITICAL')
       : enriched;
 
-    return res.json({
+    const responsePayload = {
       total: filtered.length,
       scholarships: filtered
-    });
+    };
+
+    if (cacheKey) {
+      cache.set(cacheKey, responsePayload, 30000);
+    }
+
+    return res.json(responsePayload);
   } catch (error: any) {
     console.error('getScholarships error:', error);
     return res.status(500).json({ error: 'Failed to retrieve scholarships' });
@@ -254,5 +276,56 @@ export async function reportScholarship(req: AuthenticatedRequest, res: Response
   } catch (error: any) {
     console.error('reportScholarship error:', error);
     return res.status(500).json({ error: 'Failed to submit report' });
+  }
+}
+
+export async function getUniversityScholarshipOffers(req: Request, res: Response) {
+  try {
+    const { country } = req.query;
+    const cacheKey = `uni_offers:${country || 'all'}`;
+    const cached = cache.get<any>(cacheKey);
+    if (cached) return res.json(cached);
+
+    const whereClause: any = {
+      isUniversitySpecific: true
+    };
+
+    if (country && typeof country === 'string' && country !== 'all') {
+      whereClause.university = {
+        country: {
+          code: country.toUpperCase()
+        }
+      };
+    }
+
+    const offers = await prisma.scholarship.findMany({
+      where: whereClause,
+      include: {
+        provider: true,
+        university: {
+          include: { country: true }
+        }
+      },
+      orderBy: {
+        applicationDeadline: 'asc'
+      }
+    });
+
+    const parsed = offers.map(sch => ({
+      ...sch,
+      deadlineInfo: parseDeadline(sch.applicationDeadline)
+    }));
+
+    const responsePayload = {
+      total: parsed.length,
+      offers: parsed
+    };
+
+    cache.set(cacheKey, responsePayload, 30000);
+
+    return res.json(responsePayload);
+  } catch (error: any) {
+    console.error('getUniversityScholarshipOffers error:', error);
+    return res.status(500).json({ error: 'Failed to retrieve university scholarship offers' });
   }
 }

@@ -12,12 +12,41 @@ export function removeToken() {
   localStorage.removeItem('meritsphere_token');
 }
 
+const clientCache = new Map<string, { data: any; timestamp: number }>();
+const CLIENT_CACHE_TTL = 30000;
+
+export function clearClientCache(prefix?: string) {
+  if (!prefix) {
+    clientCache.clear();
+  } else {
+    for (const key of clientCache.keys()) {
+      if (key.includes(prefix)) {
+        clientCache.delete(key);
+      }
+    }
+  }
+}
+
 async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = getToken();
+  const isGet = !options.method || options.method.toUpperCase() === 'GET';
+  const cacheKey = `${endpoint}_${token || 'anon'}`;
+
+  if (isGet && clientCache.has(cacheKey)) {
+    const cached = clientCache.get(cacheKey)!;
+    if (Date.now() - cached.timestamp < CLIENT_CACHE_TTL) {
+      return cached.data;
+    }
+  }
+
   const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
     ...(options.headers as Record<string, string> || {})
   };
+
+  // Only default to application/json when not uploading FormData
+  if (!(options.body instanceof FormData) && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
 
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
@@ -39,7 +68,14 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
     throw new Error(errorMsg);
   }
 
-  return response.json();
+  const result = await response.json();
+  if (isGet) {
+    clientCache.set(cacheKey, { data: result, timestamp: Date.now() });
+  } else {
+    clientCache.clear();
+  }
+
+  return result;
 }
 
 export const api = {
@@ -56,6 +92,10 @@ export const api = {
     getAll: (params?: Record<string, string>) => {
       const searchParams = new URLSearchParams(params);
       return request<{ total: number; scholarships: any[] }>(`/scholarships?${searchParams.toString()}`);
+    },
+    getUniversityOffers: (country?: string) => {
+      const q = country && country !== 'all' ? `?country=${encodeURIComponent(country)}` : '';
+      return request<{ total: number; offers: any[] }>(`/scholarships/university-offers${q}`);
     },
     getById: (id: string) => request<any>(`/scholarships/${id}`),
     compare: (ids: string[]) => request<{ items: any[] }>('/scholarships/compare', {
@@ -80,7 +120,13 @@ export const api = {
       body: JSON.stringify({ category })
     }),
     getAchievements: () => request<any>('/student/achievements'),
-    getDashboard: () => request<any>('/student/dashboard')
+    getDashboard: () => request<any>('/student/dashboard'),
+    simulateMatch: (data: any) => request<any>('/student/simulate-match', { method: 'POST', body: JSON.stringify(data) }),
+    saveGoals: (data: any) => request<any>('/student/save-goals', { method: 'POST', body: JSON.stringify(data) }),
+    getWorkloadPlan: () => request<any>('/student/workload-plan'),
+    createPlannerTask: (data: any) => request<any>('/student/planner-tasks', { method: 'POST', body: JSON.stringify(data) }),
+    togglePlannerTask: (id: string) => request<any>(`/student/planner-tasks/${id}/toggle`, { method: 'PATCH' }),
+    deletePlannerTask: (id: string) => request<any>(`/student/planner-tasks/${id}`, { method: 'DELETE' })
   },
 
   // Applications
@@ -96,7 +142,13 @@ export const api = {
   // Documents
   documents: {
     getAll: () => request<any[]>('/documents'),
-    upload: (data: any) => request<any>('/documents/upload', { method: 'POST', body: JSON.stringify(data) }),
+    upload: (data: FormData | any) => {
+      const isFormData = data instanceof FormData;
+      return request<any>('/documents/upload', {
+        method: 'POST',
+        body: isFormData ? data : JSON.stringify(data)
+      });
+    },
     delete: (id: string) => request<any>(`/documents/${id}`, { method: 'DELETE' })
   },
 
@@ -122,6 +174,24 @@ export const api = {
       method: 'PATCH',
       body: JSON.stringify({ isVerified })
     }),
+    getScholarships: (params?: Record<string, string>) => {
+      const searchParams = new URLSearchParams(params);
+      return request<any[]>(`/admin/scholarships?${searchParams.toString()}`);
+    },
+    approveScholarship: (id: string) => request<any>(`/admin/scholarships/${id}/approve`, {
+      method: 'PATCH'
+    }),
+    declineScholarship: (id: string, reason?: string) => request<any>(`/admin/scholarships/${id}/decline`, {
+      method: 'PATCH',
+      body: JSON.stringify({ reason })
+    }),
+    deleteScholarship: (id: string) => request<any>(`/admin/scholarships/${id}`, {
+      method: 'DELETE'
+    }),
+    getApplications: (params?: Record<string, string>) => {
+      const searchParams = new URLSearchParams(params);
+      return request<any[]>(`/admin/applications?${searchParams.toString()}`);
+    },
     getAuditLogs: () => request<any[]>('/admin/audit-logs')
   },
 

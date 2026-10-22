@@ -17,16 +17,15 @@ export async function connectMongoDB() {
 
   // 1. Attempt connection to primary configured URI
   try {
-    console.log(`[MongoDB] Attempting connection to: ${primaryUri}...`);
+    const isRemote = !primaryUri.includes('127.0.0.1') && !primaryUri.includes('localhost');
+    console.log(`[MongoDB] Attempting connection to: ${isRemote ? primaryUri.replace(/:([^:@]+)@/, ':****@') : primaryUri}...`);
     await mongoose.connect(primaryUri, {
-      serverSelectionTimeoutMS: 2500, // Quick timeout to fallback if daemon is offline
-      connectTimeoutMS: 3000
+      serverSelectionTimeoutMS: isRemote ? 15000 : 2500,
+      connectTimeoutMS: isRemote ? 15000 : 3000
     });
     isConnected = true;
-    databaseType = primaryUri.includes('127.0.0.1') || primaryUri.includes('localhost')
-      ? 'Local MongoDB Server (Port 27017)'
-      : 'Remote MongoDB Atlas Cluster';
-    activeUri = primaryUri;
+    databaseType = isRemote ? 'Remote MongoDB Atlas Cluster' : 'Local MongoDB Server (Port 27017)';
+    activeUri = isRemote ? primaryUri.replace(/:([^:@]+)@/, ':****@') : primaryUri;
     console.log(`[MongoDB] Connected successfully: ${databaseType}`);
     await seedMongoDB();
     return { isConnected: true, databaseType, activeUri };
@@ -43,6 +42,18 @@ export async function connectMongoDB() {
         dbName: 'meritsphere'
       }
     });
+
+    const cleanup = async () => {
+      try {
+        await mongoose.disconnect();
+        await mongod.stop();
+      } catch (e) {
+        // ignore
+      }
+    };
+    process.once('SIGINT', cleanup);
+    process.once('SIGTERM', cleanup);
+
     const memoryUri = mongod.getUri();
     await mongoose.connect(memoryUri);
     isConnected = true;

@@ -28,6 +28,21 @@ export async function register(req: Request, res: Response) {
       return res.status(400).json({ error: 'Name, email, and password are required' });
     }
 
+    if (password.length < 8) {
+      return res.status(400).json({ error: 'Password must be at least 8 characters long' });
+    }
+
+    const hasUpper = /[A-Z]/.test(password);
+    const hasLower = /[a-z]/.test(password);
+    const hasNumber = /[0-9]/.test(password);
+    const hasSpecial = /[^A-Za-z0-9]/.test(password);
+
+    if (!hasUpper || !hasLower || !hasNumber || !hasSpecial) {
+      return res.status(400).json({
+        error: 'Password must include uppercase, lowercase, a number, and a special character'
+      });
+    }
+
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) {
       return res.status(409).json({ error: 'Email already registered' });
@@ -51,7 +66,7 @@ export async function register(req: Request, res: Response) {
           userId: user.id,
           fieldOfStudy: req.body.fieldOfStudy || 'Computer Science',
           educationLevel: req.body.educationLevel || 'Undergraduate',
-          gpa: parseFloat(req.body.gpa) || 3.5,
+          gpa: typeof req.body.gpa === 'number' ? req.body.gpa : (parseFloat(req.body.gpa) || 2.0),
           completionPercentage: 50
         }
       });

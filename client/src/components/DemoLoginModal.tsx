@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.js';
 import {
@@ -78,10 +79,19 @@ export const DemoLoginModal: React.FC<DemoLoginModalProps> = ({ isOpen, onClose 
     }
   };
 
+  useEffect(() => {
+    if (isOpen) {
+      document.body.classList.add('modal-open');
+    }
+    return () => {
+      document.body.classList.remove('modal-open');
+    };
+  }, [isOpen]);
+
   const demoRoles = [
     {
       role: 'STUDENT' as const,
-      name: 'Alex Rivera',
+      name: 'Usmaan Abdul Jaleel Shisha',
       title: 'Student Applicant',
       email: 'alex@meritsphere.edu',
       password: 'alex123',
@@ -114,8 +124,11 @@ export const DemoLoginModal: React.FC<DemoLoginModalProps> = ({ isOpen, onClose 
     }
   ];
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-md animate-in fade-in duration-200">
+  return createPortal(
+    <div
+      onClick={onClose}
+      className="fixed inset-0 top-0 left-0 w-screen h-screen z-[99999] flex items-center justify-center p-4 bg-[#050811]/98 backdrop-blur-2xl animate-in fade-in duration-200"
+    >
       <div
         className="relative w-full max-w-2xl bg-white dark:bg-[#151122] rounded-3xl border border-slate-200 dark:border-[#2E2447] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
@@ -309,6 +322,7 @@ export const DemoLoginModal: React.FC<DemoLoginModalProps> = ({ isOpen, onClose 
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

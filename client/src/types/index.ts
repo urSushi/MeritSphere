@@ -141,6 +141,9 @@ export interface Scholarship {
   applicationDeadline: string;
   isVerified: boolean;
   officialLink: string;
+  isUniversitySpecific?: boolean;
+  approvalStatus?: 'PENDING' | 'APPROVED' | 'REJECTED';
+  adminRemarks?: string | null;
   createdAt?: string;
   provider?: ProviderProfile;
   university?: University | null;
@@ -271,4 +274,141 @@ export interface Review {
   affiliation?: string;
   isFeatured?: boolean;
   createdAt: string;
+}
+
+// Feature 1: Scholarship Match Simulator Types
+export interface SimulationInput {
+  currentGpa?: number;
+  currentIeltsScore?: number | null;
+  currentToeflScore?: number | null;
+  currentGreScore?: number | null;
+  currentFieldOfStudy?: string;
+  currentPreferredDegree?: string;
+  currentSkills?: string;
+  gpa?: number;
+  ieltsScore?: number | null;
+  toeflScore?: number | null;
+  greScore?: number | null;
+  fieldOfStudy?: string;
+  preferredDegree?: string;
+  preferredCountry?: string;
+  skills?: string;
+}
+
+export interface UnlockedScholarship {
+  id: string;
+  title: string;
+  amount: string;
+  fundingType: string;
+  degreeLevel: string;
+  fieldOfStudy: string;
+  officialLink: string;
+  university?: {
+    name: string;
+    city: string;
+    country?: {
+      name: string;
+      code: string;
+    } | null;
+  } | null;
+  provider?: {
+    organizationName: string;
+  } | null;
+  deadlineInfo: DeadlineInfo;
+  baselineScore: number;
+  simulatedScore: number;
+  scoreDelta: number;
+  baselineStatus: 'Eligible' | 'Partially Eligible' | 'Not Eligible';
+  simulatedStatus: 'Eligible' | 'Partially Eligible' | 'Not Eligible';
+  isNewlyEligible: boolean;
+  unlockedRequirements: string[];
+  remainingBottlenecks: string[];
+}
+
+export interface SimulationResult {
+  baseline: {
+    gpa: number;
+    ieltsScore: number | null;
+    toeflScore: number | null;
+    greScore: number | null;
+    fieldOfStudy: string;
+    preferredDegree: string;
+    eligibleCount: number;
+    partiallyEligibleCount: number;
+    averageScore: number;
+  };
+  simulated: {
+    gpa: number;
+    ieltsScore: number | null;
+    toeflScore: number | null;
+    greScore: number | null;
+    fieldOfStudy: string;
+    preferredDegree: string;
+    eligibleCount: number;
+    partiallyEligibleCount: number;
+    averageScore: number;
+  };
+  summary: {
+    newlyEligibleCount: number;
+    scoreImprovedCount: number;
+    averageScoreDelta: number;
+    keyTakeaway: string;
+  };
+  unlockedOpportunities: UnlockedScholarship[];
+  topBottlenecks: {
+    criterion: string;
+    count: number;
+    detail: string;
+  }[];
+}
+
+// Feature 2: Smart Application Workload Planner Types
+export interface PlannerTaskItem {
+  id: string;
+  title: string;
+  description: string;
+  category: 'DOCUMENT' | 'RECOMMENDATION' | 'ESSAY' | 'EXAM' | 'GENERAL';
+  urgency: 'HIGH' | 'MEDIUM' | 'LOW';
+  timeframe: 'TODAY' | 'THIS_WEEK' | 'LATER';
+  leadDaysNeeded: number;
+  daysRemaining: number;
+  deadlineFormatted: string;
+  actionUrl: string;
+  actionText: string;
+  isCompleted: boolean;
+  isCustom?: boolean;
+  scholarshipTitle?: string;
+  scholarshipId?: string;
+  sharedCount?: number;
+  impactBadge?: string;
+}
+
+export interface DeadlineConflict {
+  id: string;
+  severity: 'CRITICAL' | 'WARNING';
+  windowDays: number;
+  scholarshipTitles: string[];
+  scholarshipIds: string[];
+  earliestDeadline: string;
+  latestDeadline: string;
+  message: string;
+  recommendation: string;
+}
+
+export interface WorkloadPlanResult {
+  summary: {
+    totalTasks: number;
+    completedTasks: number;
+    pendingTasks: number;
+    urgentTodayCount: number;
+    conflictsCount: number;
+    sharedDocumentsCount: number;
+  };
+  conflicts: DeadlineConflict[];
+  tasks: {
+    today: PlannerTaskItem[];
+    thisWeek: PlannerTaskItem[];
+    later: PlannerTaskItem[];
+  };
+  allTasks: PlannerTaskItem[];
 }

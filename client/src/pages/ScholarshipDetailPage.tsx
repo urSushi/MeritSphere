@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { api } from '../api/index.js';
 import { useAuth } from '../context/AuthContext.js';
@@ -67,6 +68,24 @@ export const ScholarshipDetailPage: React.FC = () => {
         .catch(console.error);
     }
   }, [id, user]);
+
+  // Ensure scroll is at the very top whenever the scholarship or loading state changes
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  }, [id, loading]);
+
+  useEffect(() => {
+    if (showApplyModal || showReportModal) {
+      document.body.classList.add('modal-open');
+    } else {
+      document.body.classList.remove('modal-open');
+    }
+    return () => {
+      document.body.classList.remove('modal-open');
+    };
+  }, [showApplyModal, showReportModal]);
 
   const handleToggleSave = async () => {
     if (!user) {
@@ -355,31 +374,31 @@ export const ScholarshipDetailPage: React.FC = () => {
         <div className="space-y-6">
           {/* Intelligent Match Score Card */}
           {scholarship.matchResult && (
-            <div className="bg-[#F8FAFC] dark:from-purple-950/40 dark:to-indigo-950/40 p-6 rounded-2xl border border-slate-200/90 dark:border-purple-800/60 space-y-4 shadow-2xs">
+            <div className="bg-[#F8FAFC] dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/90 dark:border-indigo-900/50 space-y-4 shadow-2xs">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-black text-[#0A192F] dark:text-purple-200 uppercase tracking-wider flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-blue-600 dark:text-purple-400" />
+                <span className="text-xs font-black text-[#0A192F] dark:text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-blue-600 dark:text-indigo-400" />
                   Personal Match
                 </span>
-                <span className="text-lg font-black text-blue-600 dark:text-purple-300">
+                <span className="text-lg font-black text-blue-600 dark:text-indigo-400">
                   {scholarship.matchResult.percentage}%
                 </span>
               </div>
 
-              <div className="w-full bg-slate-200 dark:bg-purple-900/60 rounded-full h-2">
+              <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2">
                 <div
-                  className="bg-blue-600 dark:bg-purple-500 h-2 rounded-full transition-all duration-1000"
+                  className="bg-blue-600 dark:bg-indigo-500 h-2 rounded-full transition-all duration-1000"
                   style={{ width: `${scholarship.matchResult.percentage}%` }}
                 />
               </div>
 
-              <div className="space-y-1.5 text-xs text-slate-800 dark:text-purple-100 font-medium">
-                <div className="font-bold text-[11px] uppercase tracking-wider text-[#0A192F] dark:text-purple-300">
+              <div className="space-y-2 text-xs font-medium">
+                <div className="font-bold text-[11px] uppercase tracking-wider text-[#0A192F] dark:text-white">
                   Why this matches you:
                 </div>
                 {scholarship.matchResult.reasons.map((r, i) => (
-                  <div key={i} className="flex items-start gap-1.5 text-[11px] leading-tight">
-                    <span className="text-blue-600 dark:text-purple-400">•</span>
+                  <div key={i} className="flex items-start gap-2 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                    <span className="text-blue-600 dark:text-indigo-400 font-black">•</span>
                     <span>{r}</span>
                   </div>
                 ))}
@@ -474,9 +493,18 @@ export const ScholarshipDetailPage: React.FC = () => {
       </div>
 
       {/* Apply / Track Modal */}
-      {showApplyModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-slate-200 dark:border-slate-800">
+      {showApplyModal && createPortal(
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowApplyModal(false);
+          }}
+          className="fixed inset-0 top-0 left-0 w-screen h-screen z-[99999] flex items-center justify-center p-4 bg-[#050811]/98 backdrop-blur-2xl animate-in fade-in duration-200"
+        >
+          <div
+            className="bg-[#F8FAFC] dark:bg-slate-900 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl border border-slate-200/90 dark:border-slate-800"
+            role="dialog"
+            aria-modal="true"
+          >
             <div>
               <div className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
                 Application Submission
@@ -491,9 +519,17 @@ export const ScholarshipDetailPage: React.FC = () => {
 
             {/* Document checklist */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
-                Attach Verified Documents ({selectedDocIds.length} selected):
-              </label>
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
+                  Attach Verified Documents ({selectedDocIds.length} selected):
+                </label>
+                <Link
+                  to="/documents"
+                  className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+                >
+                  + Upload from PC
+                </Link>
+              </div>
 
               {userDocs.length === 0 ? (
                 <div className="p-4 bg-amber-50 dark:bg-amber-950/40 rounded-xl border border-amber-200 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-300">
@@ -569,13 +605,23 @@ export const ScholarshipDetailPage: React.FC = () => {
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Report Modal */}
-      {showReportModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-slate-200 dark:border-slate-800">
+      {showReportModal && createPortal(
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowReportModal(false);
+          }}
+          className="fixed inset-0 top-0 left-0 w-screen h-screen z-[99999] flex items-center justify-center p-4 bg-[#050811]/98 backdrop-blur-2xl animate-in fade-in duration-200"
+        >
+          <div
+            className="bg-[#F8FAFC] dark:bg-slate-900 rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl border border-slate-200/90 dark:border-slate-800"
+            role="dialog"
+            aria-modal="true"
+          >
             <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Flag className="w-4 h-4 text-rose-600 dark:text-rose-400" />
               Report Opportunity
@@ -631,7 +677,8 @@ export const ScholarshipDetailPage: React.FC = () => {
               </form>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

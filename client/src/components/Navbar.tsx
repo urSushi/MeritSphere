@@ -45,7 +45,7 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-2 sm:top-3 z-50 px-2 sm:px-4 lg:px-6 max-w-7xl mx-auto w-full transition-all duration-300">
+    <header className="sticky top-2 sm:top-3 z-[60] px-2 sm:px-4 lg:px-6 max-w-7xl mx-auto w-full transition-all duration-300">
       <div className="bg-[#F8FAFC]/95 dark:bg-[#101827]/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 rounded-2xl shadow-sm dark:shadow-md px-3.5 sm:px-5 py-2 transition-all duration-300">
         <div className="flex items-center justify-between min-h-[56px] sm:min-h-[60px] gap-2">
           {/* Logo */}

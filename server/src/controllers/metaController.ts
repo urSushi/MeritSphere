@@ -1,9 +1,13 @@
 import { Request, Response } from 'express';
 import prisma from '../db.js';
 import { AuthenticatedRequest } from '../middleware/authMiddleware.js';
+import { cache } from '../services/cacheService.js';
 
 export async function getCountries(req: Request, res: Response) {
   try {
+    const cached = cache.get<any>('meta:countries');
+    if (cached) return res.json(cached);
+
     const countries = await prisma.country.findMany({
       include: {
         universities: {
@@ -14,6 +18,7 @@ export async function getCountries(req: Request, res: Response) {
       },
       orderBy: { name: 'asc' }
     });
+    cache.set('meta:countries', countries, 60000);
     return res.json(countries);
   } catch (error: any) {
     console.error('getCountries error:', error);
@@ -23,6 +28,9 @@ export async function getCountries(req: Request, res: Response) {
 
 export async function getUniversities(req: Request, res: Response) {
   try {
+    const cached = cache.get<any>('meta:universities');
+    if (cached) return res.json(cached);
+
     const universities = await prisma.university.findMany({
       include: {
         country: true,
@@ -30,6 +38,7 @@ export async function getUniversities(req: Request, res: Response) {
       },
       orderBy: { worldRanking: 'asc' }
     });
+    cache.set('meta:universities', universities, 60000);
     return res.json(universities);
   } catch (error: any) {
     console.error('getUniversities error:', error);
@@ -51,6 +60,9 @@ export async function getDocumentTypes(req: Request, res: Response) {
 
 export async function getSuccessStories(req: Request, res: Response) {
   try {
+    const cached = cache.get<any>('meta:stories');
+    if (cached) return res.json(cached);
+
     const stories = await prisma.successStory.findMany({
       include: {
         student: { select: { name: true } },
@@ -58,6 +70,7 @@ export async function getSuccessStories(req: Request, res: Response) {
       },
       orderBy: { createdAt: 'desc' }
     });
+    cache.set('meta:stories', stories, 60000);
     return res.json(stories);
   } catch (error: any) {
     console.error('getSuccessStories error:', error);
@@ -67,9 +80,12 @@ export async function getSuccessStories(req: Request, res: Response) {
 
 export async function getReviews(req: Request, res: Response) {
   try {
+    const cached = cache.get<any>('meta:reviews');
+    if (cached) return res.json(cached);
+
     let reviews = await prisma.review.findMany({
       where: { isFeatured: true },
-      orderBy: { createdAt: 'desc' }
+      orderBy: { rating: 'desc' }
     });
 
     // Auto-seed initial reviews if none exist
@@ -110,10 +126,11 @@ export async function getReviews(req: Request, res: Response) {
 
       reviews = await prisma.review.findMany({
         where: { isFeatured: true },
-        orderBy: { createdAt: 'desc' }
+        orderBy: { rating: 'desc' }
       });
     }
 
+    cache.set('meta:reviews', reviews, 30000);
     return res.json(reviews);
   } catch (error: any) {
     console.error('getReviews error:', error);
@@ -149,6 +166,7 @@ export async function createReview(req: Request, res: Response) {
       }
     });
 
+    cache.delete('meta:reviews');
     return res.status(201).json(review);
   } catch (error: any) {
     console.error('createReview error:', error);

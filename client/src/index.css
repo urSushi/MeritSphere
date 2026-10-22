@@ -471,5 +471,25 @@ html.dark .reviewer-name {
   font-weight: 800 !important;
 }
 
+/* ==========================================================================
+   Full Modal View Coverage & Zero Peeking Architecture
+   Completely removes header, nav, and floating bars while any modal is open.
+   ========================================================================== */
+body.modal-open {
+  overflow: hidden !important;
+  height: 100vh !important;
+}
+
+body.modal-open header,
+body.modal-open nav,
+body.modal-open aside,
+body.modal-open .floating-utility-bar {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+
 
 

@@ -4,6 +4,8 @@ import { AuthenticatedRequest } from '../middleware/authMiddleware.js';
 import { calculateMatchScore } from '../services/matchingService.js';
 import { parseDeadline } from '../services/deadlineService.js';
 import { checkAndAwardAchievements } from '../services/achievementService.js';
+import { runScholarshipSimulation } from '../services/simulatorService.js';
+import { buildWorkloadPlan } from '../services/workloadPlannerService.js';
 
 function computeProfileCompletion(profile: any): number {
   let score = 20; // base account
@@ -433,5 +435,237 @@ export async function getDashboardSummary(req: AuthenticatedRequest, res: Respon
   } catch (error: any) {
     console.error('getDashboardSummary error:', error);
     return res.status(500).json({ error: 'Failed to fetch dashboard summary' });
+  }
+}
+
+export async function simulateMatch(req: AuthenticatedRequest, res: Response) {
+  try {
+    const userId = req.user!.id;
+    const student = await prisma.user.findUnique({
+      where: { id: userId },
+      include: { studentProfile: true }
+    });
+
+    if (!student || !student.studentProfile) {
+      return res.status(400).json({ error: 'Complete your profile first before running simulations' });
+    }
+
+    const {
+      currentGpa,
+      currentIeltsScore,
+      currentToeflScore,
+      currentGreScore,
+      currentFieldOfStudy,
+      currentPreferredDegree,
+      currentSkills,
+      gpa,
+      ieltsScore,
+      toeflScore,
+      greScore,
+      fieldOfStudy,
+      preferredDegree,
+      preferredCountry,
+      skills
+    } = req.body;
+
+    const scholarships = await prisma.scholarship.findMany({
+      where: { approvalStatus: 'APPROVED' },
+      include: {
+        provider: true,
+        university: {
+          include: { country: true }
+        }
+      }
+    });
+
+    const result = runScholarshipSimulation(student.studentProfile, scholarships, {
+      currentGpa: currentGpa !== undefined && currentGpa !== null ? parseFloat(currentGpa) : undefined,
+      currentIeltsScore: currentIeltsScore !== undefined && currentIeltsScore !== null ? parseFloat(currentIeltsScore) : undefined,
+      currentToeflScore: currentToeflScore !== undefined && currentToeflScore !== null ? parseInt(currentToeflScore) : undefined,
+      currentGreScore: currentGreScore !== undefined && currentGreScore !== null ? parseInt(currentGreScore) : undefined,
+      currentFieldOfStudy,
+      currentPreferredDegree,
+      currentSkills,
+      gpa: gpa !== undefined && gpa !== null ? parseFloat(gpa) : undefined,
+      ieltsScore: ieltsScore !== undefined && ieltsScore !== null ? parseFloat(ieltsScore) : undefined,
+      toeflScore: toeflScore !== undefined && toeflScore !== null ? parseInt(toeflScore) : undefined,
+      greScore: greScore !== undefined && greScore !== null ? parseInt(greScore) : undefined,
+      fieldOfStudy,
+      preferredDegree,
+      preferredCountry,
+      skills
+    });
+
+    return res.json(result);
+  } catch (error: any) {
+    console.error('simulateMatch error:', error);
+    return res.status(500).json({ error: 'Failed to run simulation' });
+  }
+}
+
+export async function saveGoals(req: AuthenticatedRequest, res: Response) {
+  try {
+    const userId = req.user!.id;
+    const { targetGpa, targetIelts, targetToefl, targetGre } = req.body;
+
+    const updated = await prisma.studentProfile.update({
+      where: { userId },
+      data: {
+        targetGpa: targetGpa !== undefined && targetGpa !== null ? parseFloat(targetGpa) : null,
+        targetIelts: targetIelts !== undefined && targetIelts !== null ? parseFloat(targetIelts) : null,
+        targetToefl: targetToefl !== undefined && targetToefl !== null ? parseInt(targetToefl) : null,
+        targetGre: targetGre !== undefined && targetGre !== null ? parseInt(targetGre) : null
+      }
+    });
+
+    return res.json({ message: 'Target goals saved to profile successfully', profile: updated });
+  } catch (error: any) {
+    console.error('saveGoals error:', error);
+    return res.status(500).json({ error: 'Failed to save target goals' });
+  }
+}
+
+export async function getWorkloadPlan(req: AuthenticatedRequest, res: Response) {
+  try {
+    const userId = req.user!.id;
+    const student = await prisma.user.findUnique({
+      where: { id: userId },
+      include: {
+        studentProfile: true,
+        applications: {
+          include: {
+            scholarship: {
+              include: {
+                provider: true,
+                university: { include: { country: true } }
+              }
+            }
+          }
+        },
+        savedScholarships: {
+          include: {
+            scholarship: {
+              include: {
+                provider: true,
+                university: { include: { country: true } }
+              }
+            }
+          }
+        },
+        documents: {
+          include: { docType: true }
+        }
+      }
+    });
+
+    if (!student) {
+      return res.status(404).json({ error: 'Student not found' });
+    }
+
+    const uploadedDocCodes = (student.documents || [])
+      .map((d: any) => d.docType?.code)
+      .filter(Boolean);
+
+    const customTasks = await prisma.plannerTask.findMany({
+      where: { studentId: userId },
+      orderBy: { dueDate: 'asc' }
+    });
+
+    const plan = buildWorkloadPlan(
+      student.applications || [],
+      student.savedScholarships || [],
+      uploadedDocCodes,
+      customTasks
+    );
+
+    return res.json(plan);
+  } catch (error: any) {
+    console.error('getWorkloadPlan error:', error);
+    return res.status(500).json({ error: 'Failed to generate workload plan' });
+  }
+}
+
+export async function createPlannerTask(req: AuthenticatedRequest, res: Response) {
+  try {
+    const userId = req.user!.id;
+    const { title, description, category, urgency, dueDate, actionUrl, actionText, scholarshipId } = req.body;
+
+    if (!title || !title.trim()) {
+      return res.status(400).json({ error: 'Task title is required' });
+    }
+
+    const task = await prisma.plannerTask.create({
+      data: {
+        studentId: userId,
+        scholarshipId: scholarshipId || null,
+        title: title.trim(),
+        description: description ? description.trim() : '',
+        category: category || 'GENERAL',
+        urgency: urgency || 'MEDIUM',
+        dueDate: dueDate ? new Date(dueDate) : null,
+        actionUrl: actionUrl || '/documents',
+        actionText: actionText || 'Open Vault',
+        isCustom: true,
+        isCompleted: false
+      }
+    });
+
+    return res.status(201).json({ message: 'Planner task created', task });
+  } catch (error: any) {
+    console.error('createPlannerTask error:', error);
+    return res.status(500).json({ error: 'Failed to create task' });
+  }
+}
+
+export async function togglePlannerTask(req: AuthenticatedRequest, res: Response) {
+  try {
+    const userId = req.user!.id;
+    const taskId = req.params.id as string;
+
+    const task = await prisma.plannerTask.findUnique({
+      where: { id: taskId }
+    });
+
+    if (!task || task.studentId !== userId) {
+      return res.status(404).json({ error: 'Task not found' });
+    }
+
+    const isCompleted = !task.isCompleted;
+    const updated = await prisma.plannerTask.update({
+      where: { id: taskId },
+      data: {
+        isCompleted,
+        completedAt: isCompleted ? new Date() : null
+      }
+    });
+
+    return res.json({ message: 'Task updated', task: updated });
+  } catch (error: any) {
+    console.error('togglePlannerTask error:', error);
+    return res.status(500).json({ error: 'Failed to update task' });
+  }
+}
+
+export async function deletePlannerTask(req: AuthenticatedRequest, res: Response) {
+  try {
+    const userId = req.user!.id;
+    const taskId = req.params.id as string;
+
+    const task = await prisma.plannerTask.findUnique({
+      where: { id: taskId }
+    });
+
+    if (!task || task.studentId !== userId) {
+      return res.status(404).json({ error: 'Task not found' });
+    }
+
+    await prisma.plannerTask.delete({
+      where: { id: taskId }
+    });
+
+    return res.json({ message: 'Task removed' });
+  } catch (error: any) {
+    console.error('deletePlannerTask error:', error);
+    return res.status(500).json({ error: 'Failed to delete task' });
   }
 }

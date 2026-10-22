@@ -36,6 +36,9 @@ export const ScholarshipsPage: React.FC = () => {
   const [selectedFunding, setSelectedFunding] = useState(searchParams.get('fundingType') || 'all');
   const [selectedField, setSelectedField] = useState(searchParams.get('fieldOfStudy') || 'all');
   const [urgentOnly, setUrgentOnly] = useState(searchParams.get('urgentOnly') === 'true');
+  const [universityOnly, setUniversityOnly] = useState(
+    searchParams.get('universitySpecific') === 'true' || searchParams.get('isUniversitySpecific') === 'true'
+  );
   const [sort, setSort] = useState(searchParams.get('sort') || 'deadline');
 
   // Multi-select for Comparison (up to 4)
@@ -62,6 +65,7 @@ export const ScholarshipsPage: React.FC = () => {
     if (selectedFunding !== 'all') params.fundingType = selectedFunding;
     if (selectedField !== 'all') params.fieldOfStudy = selectedField;
     if (urgentOnly) params.urgentOnly = 'true';
+    if (universityOnly) params.isUniversitySpecific = 'true';
     if (sort) params.sort = sort;
 
     api.scholarships.getAll(params)
@@ -72,7 +76,7 @@ export const ScholarshipsPage: React.FC = () => {
 
   useEffect(() => {
     fetchScholarships();
-  }, [search, selectedCountry, selectedDegree, selectedFunding, selectedField, urgentOnly, sort]);
+  }, [search, selectedCountry, selectedDegree, selectedFunding, selectedField, urgentOnly, universityOnly, sort]);
 
   const toggleCompare = (id: string) => {
     setCompareIds(prev => {
@@ -108,6 +112,7 @@ export const ScholarshipsPage: React.FC = () => {
     setSelectedFunding('all');
     setSelectedField('all');
     setUrgentOnly(false);
+    setUniversityOnly(false);
     setSort('deadline');
     setSearchParams({});
   };
@@ -149,10 +154,39 @@ export const ScholarshipsPage: React.FC = () => {
             </span>
             <button
               onClick={handleClearFilters}
-              className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline"
+              className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
             >
               Reset All
             </button>
+          </div>
+
+          {/* Direct University Offers Filter */}
+          <div>
+            <label className="text-xs font-bold text-[#0A192F] dark:text-slate-300 block mb-1.5">Scholarship Category</label>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setUniversityOnly(false)}
+                className={`py-2 px-2 rounded-xl text-xs font-black border transition-all text-center cursor-pointer ${
+                  !universityOnly
+                    ? 'bg-blue-600 text-white border-blue-600 shadow-2xs'
+                    : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:border-blue-400'
+                }`}
+              >
+                All Schemes
+              </button>
+              <button
+                type="button"
+                onClick={() => setUniversityOnly(true)}
+                className={`py-2 px-2 rounded-xl text-xs font-black border transition-all text-center cursor-pointer ${
+                  universityOnly
+                    ? 'bg-blue-600 text-white border-blue-600 shadow-2xs'
+                    : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:border-blue-400'
+                }`}
+              >
+                University Direct
+              </button>
+            </div>
           </div>
 
           {/* Search Field */}
@@ -272,7 +306,7 @@ export const ScholarshipsPage: React.FC = () => {
           </div>
 
           {/* Scholarship List Grid */}
-          {loading ? (
+          {loading && scholarships.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-[#161E2E] rounded-2xl border border-slate-200 dark:border-slate-800">
               <div className="inline-block w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">Loading scholarships catalog...</p>
@@ -310,6 +344,12 @@ export const ScholarshipsPage: React.FC = () => {
                         </span>
 
                         <DeadlineBadge deadlineInfo={sch.deadlineInfo} />
+
+                        {sch.isUniversitySpecific && (
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 shadow-2xs">
+                            Direct University Offer
+                          </span>
+                        )}
 
                         {sch.matchInfo && (
                           <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 flex items-center gap-1 shadow-2xs">

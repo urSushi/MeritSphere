@@ -5,6 +5,7 @@ import { ThemeProvider } from './context/ThemeContext.js';
 import { Navbar } from './components/Navbar.js';
 import { Footer } from './components/Footer.js';
 import { FloatingUtilityBar } from './components/FloatingUtilityBar.js';
+import { ScrollToTop } from './components/ScrollToTop.js';
 
 import { HomePage } from './pages/HomePage.js';
 import { ScholarshipsPage } from './pages/ScholarshipsPage.js';
@@ -48,6 +49,7 @@ export const App: React.FC = () => {
     <ThemeProvider>
       <AuthProvider>
         <HashRouter>
+          <ScrollToTop />
           <div className="min-h-screen flex flex-col bg-white dark:bg-[#0B0F17] text-[#0A192F] dark:text-[#F8FAFC] transition-colors duration-300">
             <Navbar />
             <main className="flex-1">
