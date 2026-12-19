@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # MeritSphere — Scholarship Discovery & Application Support System
 
 [![Software Engineering](https://img.shields.io/badge/Architecture-Clean%20Layered-blue.svg)]()
