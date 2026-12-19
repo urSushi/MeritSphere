@@ -1,4 +1,8 @@
-const API_BASE = '/api';
+import { handleStaticFallback } from '../data/staticFallback.js';
+
+const API_BASE = (import.meta as any).env?.VITE_API_URL
+  ? `${(import.meta as any).env.VITE_API_URL.replace(/\/$/, '')}/api`
+  : '/api';
 
 export function getToken(): string | null {
   return localStorage.getItem('meritsphere_token');
@@ -52,30 +56,54 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
     headers['Authorization'] = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${API_BASE}${endpoint}`, {
-    ...options,
-    headers
-  });
+  try {
+    const response = await fetch(`${API_BASE}${endpoint}`, {
+      ...options,
+      headers
+    });
 
-  if (!response.ok) {
-    let errorMsg = 'An error occurred';
-    try {
-      const data = await response.json();
-      errorMsg = data.error || errorMsg;
-    } catch {
-      // fallback
+    const contentType = response.headers.get('content-type') || '';
+
+    // When deployed as a static site (e.g., Vercel without backend), /api/* rewrites to index.html or 404
+    if (!contentType.includes('application/json')) {
+      const fallback = handleStaticFallback(endpoint, options);
+      if (fallback !== null) {
+        if (isGet) {
+          clientCache.set(cacheKey, { data: fallback, timestamp: Date.now() });
+        }
+        return fallback as T;
+      }
     }
-    throw new Error(errorMsg);
-  }
 
-  const result = await response.json();
-  if (isGet) {
-    clientCache.set(cacheKey, { data: result, timestamp: Date.now() });
-  } else {
-    clientCache.clear();
-  }
+    if (!response.ok) {
+      let errorMsg = 'An error occurred';
+      try {
+        const data = await response.json();
+        errorMsg = data.error || errorMsg;
+      } catch {
+        // fallback
+      }
+      throw new Error(errorMsg);
+    }
 
-  return result;
+    const result = await response.json();
+    if (isGet) {
+      clientCache.set(cacheKey, { data: result, timestamp: Date.now() });
+    } else {
+      clientCache.clear();
+    }
+
+    return result;
+  } catch (err) {
+    const fallback = handleStaticFallback(endpoint, options);
+    if (fallback !== null) {
+      if (isGet) {
+        clientCache.set(cacheKey, { data: fallback, timestamp: Date.now() });
+      }
+      return fallback as T;
+    }
+    throw err;
+  }
 }
 
 export const api = {
