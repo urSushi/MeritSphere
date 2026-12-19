@@ -72,7 +72,7 @@ The system includes pre-seeded demo accounts with comprehensive realistic data. 
 
 | Role | Email | Password | Persona & Pre-Seeded Data |
 |---|---|---|---|
-| **Student** | `student@meritsphere.edu` | `password123` | **Alex Rivera** (CGPA: 3.82, CS, IELTS: 7.5, 4 vault documents, 3 active applications in Interview/Review, 4 badges unlocked) |
+| **Student** | `usmaan@meritsphere.edu` | `usmaan123` | **Usmaan Abdul Jaleel Shisha** (CGPA: 3.85, CS, IELTS: 7.5, 3 vault documents, 2 active applications in Interview/Review, 4 badges unlocked) |
 | **Scholarship Provider** | `provider@daad.de` | `password123` | **German Academic Exchange Service (DAAD)** (Accredited provider, 3 published scholarships, candidate review pipeline) |
 | **Administrator** | `admin@meritsphere.edu` | `password123` | **Platform Director** (Full telemetry analytics, provider accreditation verifier, live security audit trail) |
 
@@ -84,7 +84,15 @@ The system includes pre-seeded demo accounts with comprehensive realistic data. 
 - Node.js (v18+ or v20+ or v24+)
 - npm (v9+)
 
-### Installation & Launch
+### Option A: One-Click Instant Launch (Windows)
+Simply double-click **un_fullstack.bat** in the project directory.
+It will:
+1. Verify Node.js and npm prerequisites.
+2. Automatically restore any missing dependencies.
+3. Start both the Backend API (port 5000) and Vite Client (port 5173) concurrently.
+4. Automatically open your default web browser to the live application portal (http://localhost:5173/MeritSphere_WT/).
+
+### Option B: Manual Terminal Launch
 
 Run the following commands in the `MeritSphere` directory:
 

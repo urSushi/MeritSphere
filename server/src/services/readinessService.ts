@@ -79,7 +79,8 @@ export function calculateReadiness(
 
   // 4. Deadline item
   const now = new Date();
-  const diffDays = Math.ceil((deadlineDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+  const dDate = new Date(deadlineDate);
+  const diffDays = Math.ceil((dDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
   const deadlineNotExpired = diffDays > 0;
   items.push({
     id: 'deadline',

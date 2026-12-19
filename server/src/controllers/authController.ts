@@ -197,8 +197,8 @@ export async function loginAsDemo(req: Request, res: Response) {
   try {
     const { role = 'STUDENT' } = req.body;
     const targetRole = role.toUpperCase();
-    let email = 'alex@meritsphere.edu';
-    let fallbackEmail = 'student@meritsphere.edu';
+    let email = 'usmaan@meritsphere.edu';
+    let fallbackEmail = 'alex@meritsphere.edu';
 
     if (targetRole === 'PROVIDER') {
       email = 'daad@provider.de';

@@ -73,8 +73,10 @@ export async function submitOrSaveApplication(req: AuthenticatedRequest, res: Re
     let readinessScore = 50;
     if (student?.studentProfile) {
       const eligibility = checkEligibility(student.studentProfile, scholarship);
-      const userDocCodes = student.documents.map((d: any) => d.docType.code);
-      const requiredCodes = scholarship.requiredDocuments.split(',').map((s: any) => s.trim());
+      const userDocCodes = (student.documents || []).map((d: any) => d.docType?.code).filter(Boolean);
+      const requiredCodes = typeof scholarship.requiredDocuments === 'string'
+        ? scholarship.requiredDocuments.split(',').map((s: any) => s.trim()).filter(Boolean)
+        : [];
       const readiness = calculateReadiness(
         student.studentProfile.completionPercentage,
         eligibility.status === 'Eligible',

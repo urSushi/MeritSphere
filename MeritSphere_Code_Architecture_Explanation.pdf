@@ -1,0 +1,4539 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R] /Count 12 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+8 0 obj
+<< /Length 4450 >>
+stream
+q
+0.31 0.27 0.9 rg
+44.00 780.00 507.28 6.00 re
+f
+Q
+
+q
+1 w
+0.95 0.96 1 rg
+0.8 0.85 0.98 RG
+44.00 742.00 185.00 20.00 re
+B
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+52.00 750.00 Td
+(WEB TECHNOLOGY LAB PROJECT) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 34 Tf
+44.00 700.00 Td
+(MERITSPHERE) Tj
+ET
+
+BT
+0.2 0.25 0.35 rg
+/F1 13 Tf
+44.00 672.00 Td
+(Comprehensive Codebase Architecture & Technical Implementation Manual) Tj
+ET
+
+BT
+0.45 0.5 0.58 rg
+/F3 9.5 Tf
+44.00 654.00 Td
+(End-to-End Deep Dive into System Design, Algorithmic Services, Security & Full-Stack Modules) Tj
+ET
+
+q
+0.85 0.88 0.92 rg
+44.00 638.00 507.28 1.00 re
+f
+Q
+
+q
+1 w
+0.97 0.98 0.99 rg
+0.85 0.88 0.92 RG
+44.00 490.00 507.28 130.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 490.00 4.00 130.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 9.5 Tf
+58.00 598.00 Td
+(PROJECT SPECIFICATION & METADATA) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F1 9 Tf
+58.00 578.00 Td
+(Course:) Tj
+ET
+
+BT
+0.1 0.15 0.22 rg
+/F2 9 Tf
+160.00 578.00 Td
+(Web Technology Lab \(WT Project\)) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F1 9 Tf
+58.00 558.00 Td
+(Lead Developer:) Tj
+ET
+
+BT
+0.1 0.15 0.22 rg
+/F2 9 Tf
+160.00 558.00 Td
+(Usmaan Abdul Jaleel Shisha) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F1 9 Tf
+58.00 538.00 Td
+(Architecture Type:) Tj
+ET
+
+BT
+0.1 0.15 0.22 rg
+/F2 9 Tf
+160.00 538.00 Td
+(Full-Stack Decoupled Client-Server \(REST API + Reactive SPA\)) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F1 9 Tf
+58.00 518.00 Td
+(Database Engine:) Tj
+ET
+
+BT
+0.1 0.15 0.22 rg
+/F2 9 Tf
+160.00 518.00 Td
+(MongoDB Atlas \(Cloud Cluster\) with Mongoose Object Data Modeling) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F1 9 Tf
+58.00 498.00 Td
+(Verification Suite:) Tj
+ET
+
+BT
+0.1 0.15 0.22 rg
+/F2 9 Tf
+160.00 498.00 Td
+(Vitest Automated Unit Testing Suite \(6 tests passing across 3 suites\)) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 460.00 Td
+(TECHNOLOGY STACK & RUNTIME ECOSYSTEM) Tj
+ET
+
+q
+1 w
+1 1 1 rg
+0.85 0.88 0.92 RG
+44.00 305.00 507.28 140.00 re
+B
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8.5 Tf
+56.00 425.00 Td
+(Frontend Framework) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8.5 Tf
+190.00 425.00 Td
+(React 18.3.1 with TypeScript & Vite 6 Bundler) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 8.5 Tf
+56.00 406.00 Td
+(Styling & Design) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8.5 Tf
+190.00 406.00 Td
+(Tailwind CSS v3.4 with Custom Dark/Light Theming & Zero-Peeking Modals) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 8.5 Tf
+56.00 387.00 Td
+(Backend Runtime) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8.5 Tf
+190.00 387.00 Td
+(Node.js v24 LTS with Express 4.19 Framework) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 8.5 Tf
+56.00 368.00 Td
+(Database & ODM) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8.5 Tf
+190.00 368.00 Td
+(MongoDB Atlas Cloud Cluster via Mongoose v8.19 Data Modeling) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 8.5 Tf
+56.00 349.00 Td
+(Authentication) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8.5 Tf
+190.00 349.00 Td
+(JWT \(JSON Web Tokens\) with 7-Day Sessions & Bcrypt Salt Hashing) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 8.5 Tf
+56.00 330.00 Td
+(Vector Charts) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8.5 Tf
+190.00 330.00 Td
+(Native Pure-SVG Data Visualizations \(No Bulky 3rd-Party Libs\)) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 8.5 Tf
+56.00 311.00 Td
+(Print / PDF Engine) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8.5 Tf
+190.00 311.00 Td
+(High-DPI Screen-Agnostic @media print CSS Architecture) Tj
+ET
+
+q
+1 w
+0.96 0.97 0.99 rg
+0.85 0.88 0.92 RG
+44.00 150.00 507.28 135.00 re
+B
+Q
+
+BT
+0.04 0.1 0.18 rg
+/F1 9.5 Tf
+58.00 265.00 Td
+(EXECUTIVE ARCHITECTURE ABSTRACT) Tj
+ET
+
+BT
+0.25 0.3 0.38 rg
+/F2 8.5 Tf
+58.00 248.00 Td
+(MeritSphere is an enterprise-grade global scholarship discovery, matching, and application governance platform) Tj
+ET
+
+BT
+0.25 0.3 0.38 rg
+/F2 8.5 Tf
+58.00 235.50 Td
+(designed for students, educational benefactors \(providers\), and institutional administrators. The system features) Tj
+ET
+
+BT
+0.25 0.3 0.38 rg
+/F2 8.5 Tf
+58.00 223.00 Td
+(a 5-tier weighted scholarship matching engine, deterministic eligibility validation, an automated document) Tj
+ET
+
+BT
+0.25 0.3 0.38 rg
+/F2 8.5 Tf
+58.00 210.50 Td
+(readiness calculator, real-time audit trails, and an executive monthly reporting engine that computes application) Tj
+ET
+
+BT
+0.25 0.3 0.38 rg
+/F2 8.5 Tf
+58.00 198.00 Td
+(funnel metrics and publishes high-DPI print-to-PDF reports. This manual details every architectural tier, database) Tj
+ET
+
+BT
+0.25 0.3 0.38 rg
+/F2 8.5 Tf
+58.00 185.50 Td
+(schema, algorithmic formula, and controller endpoint within the codebase.) Tj
+ET
+
+BT
+0.45 0.5 0.58 rg
+/F3 8 Tf
+44.00 90.00 Td
+(Confidential & Proprietary  -  Academic Submission Copy  -  MeritSphere Workspace) Tj
+ET
+
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 4991 >>
+stream
+q
+0.31 0.27 0.90 rg
+44 807.89 507.28 1.5 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+44 813.89 Td
+(MERITSPHERE  |  Full-Stack Codebase Architecture & Technical Implementation Manual) Tj
+ET
+
+q
+1 w
+0.96 0.97 0.99 rg
+0.85 0.88 0.92 RG
+44.00 745.89 507.28 36.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 745.89 4.50 36.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 767.89 Td
+(SECTION 0) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 12.5 Tf
+56.00 753.89 Td
+(Table of Contents & Architectural Roadmap) Tj
+ET
+
+BT
+0.4 0.45 0.53 rg
+/F3 9 Tf
+44.00 728.89 Td
+(Overview of the technical documentation sections contained within this manual.) Tj
+ET
+
+q
+1 w
+0.98 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 670.84 507.28 42.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 670.84 3.00 42.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 698.84 Td
+(Section 1) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 9.5 Tf
+56.00 686.84 Td
+(Full-Stack System Architecture & High-Level Design) Tj
+ET
+
+BT
+0.45 0.5 0.58 rg
+/F3 8 Tf
+56.00 675.84 Td
+(Client-server topology, data pipelines, and directory structure) Tj
+ET
+
+q
+1 w
+0.98 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 622.84 507.28 42.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 622.84 3.00 42.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 650.84 Td
+(Section 2) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 9.5 Tf
+56.00 638.84 Td
+(Database Architecture & Schema Specification) Tj
+ET
+
+BT
+0.45 0.5 0.58 rg
+/F3 8 Tf
+56.00 627.84 Td
+(Mongoose models, compound indices, and relation normalizations) Tj
+ET
+
+q
+1 w
+0.98 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 574.84 507.28 42.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 574.84 3.00 42.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 602.84 Td
+(Section 3) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 9.5 Tf
+56.00 590.84 Td
+(Authentication, Cryptography & Security Middleware) Tj
+ET
+
+BT
+0.45 0.5 0.58 rg
+/F3 8 Tf
+56.00 579.84 Td
+(Bcrypt password hashing, JWT signing, RBAC, and rate limiters) Tj
+ET
+
+q
+1 w
+0.98 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 526.84 507.28 42.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 526.84 3.00 42.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 554.84 Td
+(Section 4) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 9.5 Tf
+56.00 542.84 Td
+(Core Algorithmic Engines & Business Logic) Tj
+ET
+
+BT
+0.45 0.5 0.58 rg
+/F3 8 Tf
+56.00 531.84 Td
+(Matching algorithms, eligibility checks, and readiness calculators) Tj
+ET
+
+q
+1 w
+0.98 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 478.84 507.28 42.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 478.84 3.00 42.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 506.84 Td
+(Section 5) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 9.5 Tf
+56.00 494.84 Td
+(Backend API Controllers & Route Contracts) Tj
+ET
+
+BT
+0.45 0.5 0.58 rg
+/F3 8 Tf
+56.00 483.84 Td
+(Endpoint handlers for authentication, scholarships, applications, providers, and admins) Tj
+ET
+
+q
+1 w
+0.98 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 430.84 507.28 42.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 430.84 3.00 42.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 458.84 Td
+(Section 6) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 9.5 Tf
+56.00 446.84 Td
+(Frontend Architecture & Client State Hydration) Tj
+ET
+
+BT
+0.45 0.5 0.58 rg
+/F3 8 Tf
+56.00 435.84 Td
+(React 18 root, router basename, AuthContext, and Axios API client) Tj
+ET
+
+q
+1 w
+0.98 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 382.84 507.28 42.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 382.84 3.00 42.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 410.84 Td
+(Section 7) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 9.5 Tf
+56.00 398.84 Td
+(Student Experience Modules & Workflow) Tj
+ET
+
+BT
+0.45 0.5 0.58 rg
+/F3 8 Tf
+56.00 387.84 Td
+(Matched grants, readiness checklist, application pipeline, and document vault) Tj
+ET
+
+q
+1 w
+0.98 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 334.84 507.28 42.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 334.84 3.00 42.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 362.84 Td
+(Section 8) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 9.5 Tf
+56.00 350.84 Td
+(Provider & Administrator Command Centers) Tj
+ET
+
+BT
+0.45 0.5 0.58 rg
+/F3 8 Tf
+56.00 339.84 Td
+(Triage workflows, proposal approval lifecycle, and platform directory) Tj
+ET
+
+q
+1 w
+0.98 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 286.84 507.28 42.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 286.84 3.00 42.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 314.84 Td
+(Section 9) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 9.5 Tf
+56.00 302.84 Td
+(Monthly Reporting Engine & Print-to-PDF Architecture) Tj
+ET
+
+BT
+0.45 0.5 0.58 rg
+/F3 8 Tf
+56.00 291.84 Td
+(SVG trajectory charts, conversion funnels, and @media print CSS) Tj
+ET
+
+q
+1 w
+0.98 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 238.84 507.28 42.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 238.84 3.00 42.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 266.84 Td
+(Section 10) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 9.5 Tf
+56.00 254.84 Td
+(Build Automation, Vitest Testing & Deployment Scripts) Tj
+ET
+
+BT
+0.45 0.5 0.58 rg
+/F3 8 Tf
+56.00 243.84 Td
+(run_fullstack.bat dual-process launcher, package scripts, and unit tests) Tj
+ET
+
+q
+0.85 0.88 0.92 rg
+44 38 507.28 0.75 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F2 7.5 Tf
+44 26 Td
+(Web Technology Lab  -  Final Term Project Submission) Tj
+ET
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+486.28 26 Td
+(Page 2 of 12) Tj
+ET
+
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 10 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+12 0 obj
+<< /Length 6858 >>
+stream
+q
+0.31 0.27 0.90 rg
+44 807.89 507.28 1.5 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+44 813.89 Td
+(MERITSPHERE  |  Full-Stack Codebase Architecture & Technical Implementation Manual) Tj
+ET
+
+q
+1 w
+0.96 0.97 0.99 rg
+0.85 0.88 0.92 RG
+44.00 745.89 507.28 36.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 745.89 4.50 36.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 767.89 Td
+(SECTION 1) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 12.5 Tf
+56.00 753.89 Td
+(Full-Stack System Architecture & High-Level Design) Tj
+ET
+
+BT
+0.4 0.45 0.53 rg
+/F3 9 Tf
+44.00 728.89 Td
+(Decoupled Client-Server architectural pattern with unidirectional API communication.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 697.84 Td
+(1.1 Architectural Paradigm) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 694.84 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 680.34 Td
+(MeritSphere is structured as a decoupled full-stack web application adhering to the Single Page) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 666.57 Td
+(Application \(SPA\) and Representational State Transfer \(REST\) architectural principles. The frontend is) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 652.79 Td
+(served as an optimized static bundle generated by Vite, communicating asynchronously with an Express.js) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 639.02 Td
+(HTTP application server via JSON payloads over TLS/HTTP.) Tj
+ET
+
+q
+1 w
+0.95 0.97 1 rg
+0.7 0.8 0.98 RG
+44.00 568.77 507.28 62.97 re
+B
+Q
+
+q
+0.2 0.45 0.9 rg
+44.00 568.77 3.50 62.97 re
+f
+Q
+
+BT
+0.15 0.35 0.75 rg
+/F1 9 Tf
+56.00 617.74 Td
+([NOTE] Architecture Flow Pipeline) Tj
+ET
+
+BT
+0.18 0.22 0.28 rg
+/F2 8.5 Tf
+56.00 599.24 Td
+(Browser UI -> React 18 Router \(Basename: /MeritSphere_WT\) -> Central Axios Client -> JWT Bearer Header -> Express) Tj
+ET
+
+BT
+0.18 0.22 0.28 rg
+/F2 8.5 Tf
+56.00 586.92 Td
+(Security Middleware \(Cors, Helmet, RateLimiter\) -> JWT Authentication & RBAC -> Controller Layer -> Algorithmic) Tj
+ET
+
+BT
+0.18 0.22 0.28 rg
+/F2 8.5 Tf
+56.00 574.59 Td
+(Services -> Mongoose ODM -> MongoDB Atlas Cloud Cluster) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 540.77 Td
+(1.2 Physical Directory Structure) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 537.77 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 523.27 Td
+(The codebase is divided into two autonomous workspaces under a coordinated root repository:) Tj
+ET
+
+q
+1 w
+0.97 0.98 0.99 rg
+0.85 0.88 0.92 RG
+44.00 237.59 507.28 278.40 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 237.59 3.00 278.40 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F5 8.5 Tf
+54.00 499.99 Td
+(DIRECTORY TOPOLOGY & COMPONENT HIERARCHY) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+47.00 491.99 504.28 0.50 re
+f
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 479.99 Td
+(MeritSphere/) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 468.79 Td
+(├── client/                     # Frontend React 18 + TypeScript Workspace) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 457.59 Td
+(│   ├── src/) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 446.39 Td
+(│   │   ├── api/index.ts        # Type-safe Axios client with JWT interceptors) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 435.19 Td
+(│   │   ├── components/         # Shared UI \(MonthlyReportSegment, Navbar, Modals\)) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 423.99 Td
+(│   │   ├── context/AuthContext # Reactive user session state & token storage) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 412.79 Td
+(│   │   ├── pages/              # Role dashboards \(Student, Provider, Admin\) & Catalog) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 401.59 Td
+(│   │   ├── types/index.ts      # TypeScript domain models and interfaces) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 390.39 Td
+(│   │   ├── index.css           # Tailwind styling & publication @media print rules) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 379.19 Td
+(│   │   └── App.tsx             # Route definitions & scroll-to-top orchestration) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 367.99 Td
+(│   └── vite.config.ts          # Build configuration & base path routing) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 356.79 Td
+(├── server/                     # Backend Node.js + Express + TypeScript Workspace) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 345.59 Td
+(│   ├── src/) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 334.39 Td
+(│   │   ├── controllers/        # Request handlers \(auth, scholarship, provider, admin\)) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 323.19 Td
+(│   │   ├── db/                 # MongoDB connection & seed scripts) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 311.99 Td
+(│   │   ├── models/index.ts     # Mongoose Schemas & Schema Validation) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 300.79 Td
+(│   │   ├── routes/             # Express Route Registrations) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 289.59 Td
+(│   │   ├── services/           # Matching, Eligibility, & Readiness algorithms) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 278.39 Td
+(│   │   ├── tests/              # Vitest automated test suites) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 267.19 Td
+(│   │   └── index.ts            # Server entrypoint, middleware, and port binding) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 255.99 Td
+(├── run_fullstack.bat           # Automated Windows dual-process launcher) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 244.79 Td
+(└── package.json                # Root workspace orchestration script) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 209.59 Td
+(1.3 Port Allocation & Networking) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 206.59 507.28 0.75 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 192.59 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 192.59 Td
+(Frontend Portal: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+135.56 192.59 Td
+(Runs on http://localhost:5173 with base path /MeritSphere_WT/. Configured via Vite proxy) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 179.54 Td
+(to route API requests.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 164.49 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 164.49 Td
+(Backend REST API: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+140.24 164.49 Td
+(Runs on http://localhost:5000 with CORS whitelist supporting the frontend development) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 151.44 Td
+(port.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 136.39 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 136.39 Td
+(Database Connection: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+154.28 136.39 Td
+(Connects securely to MongoDB Atlas over TLS using standard MongoDB SRV connection) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 123.34 Td
+(strings with automatic connection pooling.) Tj
+ET
+
+q
+0.85 0.88 0.92 rg
+44 38 507.28 0.75 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F2 7.5 Tf
+44 26 Td
+(Web Technology Lab  -  Final Term Project Submission) Tj
+ET
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+486.28 26 Td
+(Page 3 of 12) Tj
+ET
+
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 12 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+14 0 obj
+<< /Length 6766 >>
+stream
+q
+0.31 0.27 0.90 rg
+44 807.89 507.28 1.5 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+44 813.89 Td
+(MERITSPHERE  |  Full-Stack Codebase Architecture & Technical Implementation Manual) Tj
+ET
+
+q
+1 w
+0.96 0.97 0.99 rg
+0.85 0.88 0.92 RG
+44.00 745.89 507.28 36.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 745.89 4.50 36.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 767.89 Td
+(SECTION 2) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 12.5 Tf
+56.00 753.89 Td
+(Database Architecture & Schema Specification) Tj
+ET
+
+BT
+0.4 0.45 0.53 rg
+/F3 9 Tf
+44.00 728.89 Td
+(Relational data modeling implemented over Document-Oriented MongoDB Atlas.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 697.84 Td
+(2.1 Mongoose Models Overview) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 694.84 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 680.34 Td
+(Although MongoDB is inherently schema-less, MeritSphere enforces strict structural integrity, type) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 666.57 Td
+(validation, and relational constraints using Mongoose ODM in server/src/models/index.ts. Every document) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 652.79 Td
+(features auto-generated UUIDv4 primary keys and automated timestamping \(createdAt, updatedAt\).) Tj
+ET
+
+q
+0.1 0.15 0.25 rg
+44.00 625.52 507.28 20.00 re
+f
+Q
+
+BT
+1 1 1 rg
+/F1 8 Tf
+50.00 631.52 Td
+(Model Name) Tj
+ET
+
+BT
+1 1 1 rg
+/F1 8 Tf
+130.00 631.52 Td
+(Primary Responsibilities) Tj
+ET
+
+BT
+1 1 1 rg
+/F1 8 Tf
+325.00 631.52 Td
+(Key References) Tj
+ET
+
+BT
+1 1 1 rg
+/F1 8 Tf
+465.00 631.52 Td
+(Indexing) Tj
+ET
+
+q
+0.5 w
+1 1 1 rg
+0.88 0.91 0.94 RG
+44.00 607.52 507.28 18.00 re
+B
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+50.00 613.02 Td
+(User) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+130.00 613.02 Td
+(Authentication credentials, roles, email) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+325.00 613.02 Td
+(StudentProfile, ProviderProfile) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+465.00 613.02 Td
+(email \(unique\)) Tj
+ET
+
+q
+0.5 w
+0.97 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 589.52 507.28 18.00 re
+B
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+50.00 595.02 Td
+(StudentProfile) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+130.00 595.02 Td
+(Academic metrics \(GPA, IELTS, field\)) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+325.00 595.02 Td
+(userId -> User) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+465.00 595.02 Td
+(userId \(unique\)) Tj
+ET
+
+q
+0.5 w
+1 1 1 rg
+0.88 0.91 0.94 RG
+44.00 571.52 507.28 18.00 re
+B
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+50.00 577.02 Td
+(ProviderProfile) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+130.00 577.02 Td
+(Organization name, accreditation status) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+325.00 577.02 Td
+(userId -> User) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+465.00 577.02 Td
+(userId \(unique\)) Tj
+ET
+
+q
+0.5 w
+0.97 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 553.52 507.28 18.00 re
+B
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+50.00 559.02 Td
+(Scholarship) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+130.00 559.02 Td
+(Funding amounts, deadlines, criteria) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+325.00 559.02 Td
+(providerId -> ProviderProfile) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+465.00 559.02 Td
+(approvalStatus, deadline) Tj
+ET
+
+q
+0.5 w
+1 1 1 rg
+0.88 0.91 0.94 RG
+44.00 535.52 507.28 18.00 re
+B
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+50.00 541.02 Td
+(Application) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+130.00 541.02 Td
+(Student submissions, review stages) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+325.00 541.02 Td
+(studentId -> User, scholarshipId) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+465.00 541.02 Td
+(Compound\(student, sch\)) Tj
+ET
+
+q
+0.5 w
+0.97 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 517.52 507.28 18.00 re
+B
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+50.00 523.02 Td
+(Document) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+130.00 523.02 Td
+(Vault metadata, file paths, expiry) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+325.00 523.02 Td
+(userId -> User, docTypeId) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+465.00 523.02 Td
+(userId, docTypeId) Tj
+ET
+
+q
+0.5 w
+1 1 1 rg
+0.88 0.91 0.94 RG
+44.00 499.52 507.28 18.00 re
+B
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+50.00 505.02 Td
+(DocumentType) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+130.00 505.02 Td
+(Predefined document classifications) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+325.00 505.02 Td
+(None) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+465.00 505.02 Td
+(code \(unique\)) Tj
+ET
+
+q
+0.5 w
+0.97 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 481.52 507.28 18.00 re
+B
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+50.00 487.02 Td
+(AuditLog) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+130.00 487.02 Td
+(Security audit trail & administrative events) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+325.00 487.02 Td
+(userId -> User \(optional\)) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+465.00 487.02 Td
+(timestamp, action) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 453.52 Td
+(2.2 Relational Normalization & Repository Facade) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 450.52 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 436.02 Td
+(In server/src/db.ts, MeritSphere exposes a high-level repository facade that maps relational queries to) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 422.24 Td
+(Mongoose queries while normalizing documents. The facade provides clean methods like db.user.findUnique,) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 408.47 Td
+(db.scholarship.findMany, and db.application.create, ensuring consistent document transformation where _id) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 394.69 Td
+(is transformed to a standard id string and __v metadata is stripped.) Tj
+ET
+
+q
+1 w
+0.97 0.98 0.99 rg
+0.85 0.88 0.92 RG
+44.00 265.82 507.28 121.60 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 265.82 3.00 121.60 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F5 8.5 Tf
+54.00 371.42 Td
+(SAMPLE MONGOOSE SCHEMA & RELATIONAL HYDRATION) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+47.00 363.42 504.28 0.50 re
+f
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 351.42 Td
+(// Compound unique index preventing duplicate student applications:) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 340.22 Td
+(applicationSchema.index\({ studentId: 1, scholarshipId: 1 }, { unique: true }\);) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 329.02 Td
+() Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 317.82 Td
+(// Relational query hydration in db.ts facade:) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 306.62 Td
+(const app = await models.Application.findOne\({ _id: id }\);) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 295.42 Td
+(const scholarship = await models.Scholarship.findById\(app.scholarshipId\);) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 284.22 Td
+(const student = await models.User.findById\(app.studentId\);) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 273.02 Td
+(const studentProfile = await models.StudentProfile.findOne\({ userId: student._id }\);) Tj
+ET
+
+q
+0.85 0.88 0.92 rg
+44 38 507.28 0.75 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F2 7.5 Tf
+44 26 Td
+(Web Technology Lab  -  Final Term Project Submission) Tj
+ET
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+486.28 26 Td
+(Page 4 of 12) Tj
+ET
+
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 14 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+16 0 obj
+<< /Length 4363 >>
+stream
+q
+0.31 0.27 0.90 rg
+44 807.89 507.28 1.5 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+44 813.89 Td
+(MERITSPHERE  |  Full-Stack Codebase Architecture & Technical Implementation Manual) Tj
+ET
+
+q
+1 w
+0.96 0.97 0.99 rg
+0.85 0.88 0.92 RG
+44.00 745.89 507.28 36.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 745.89 4.50 36.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 767.89 Td
+(SECTION 3) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 12.5 Tf
+56.00 753.89 Td
+(Authentication, Cryptography & Security Middleware) Tj
+ET
+
+BT
+0.4 0.45 0.53 rg
+/F3 9 Tf
+44.00 728.89 Td
+(Stateless token-based authentication and role-based access control \(RBAC\).) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 697.84 Td
+(3.1 Password Cryptography) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 694.84 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 680.34 Td
+(User passwords are never stored in plaintext. In server/src/controllers/authController.ts, passwords are) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 666.57 Td
+(processed through bcryptjs with 10 salt rounds before persistence. During login, bcrypt.compare validates) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 652.79 Td
+(candidate passwords against the stored hash in constant time to thwart timing attacks.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 625.52 Td
+(3.2 JWT Session Lifecycle) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 622.52 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 608.02 Td
+(Upon successful authentication, the server generates a cryptographically signed JSON Web Token \(JWT\)) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 594.24 Td
+(containing the user id, email, and role. The token has an expiration window of 7 days:) Tj
+ET
+
+q
+1 w
+0.97 0.98 0.99 rg
+0.85 0.88 0.92 RG
+44.00 498.97 507.28 88.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 498.97 3.00 88.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F5 8.5 Tf
+54.00 570.97 Td
+(JWT TOKEN ISSUANCE) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+47.00 562.97 504.28 0.50 re
+f
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 550.97 Td
+(const token = jwt.sign\() Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 539.77 Td
+(  { id: user.id, email: user.email, role: user.role },) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 528.57 Td
+(  JWT_SECRET,) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 517.37 Td
+(  { expiresIn: '7d' }) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 506.16 Td
+(\);) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 470.97 Td
+(3.3 Route Protection & RBAC Middleware) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 467.97 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 453.47 Td
+(Protected backend routes are guarded by two sequential middleware functions located in) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 439.69 Td
+(server/src/middleware/auth.ts:) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 423.42 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 423.42 Td
+(authenticateToken: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+144.92 423.42 Td
+(Extracts the Authorization header, splits the Bearer scheme, and invokes jwt.verify.) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 410.37 Td
+(Attaches the decoded payload to req.user.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 395.32 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 395.32 Td
+(requireRole\(...allowedRoles\): ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+196.40 395.32 Td
+(Verifies that req.user.role matches one of the permitted roles \(e.g. STUDENT,) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 382.27 Td
+(PROVIDER, ADMIN\). Unauthorized attempts trigger immediate HTTP 403 Forbidden responses.) Tj
+ET
+
+q
+1 w
+1 0.96 0.96 rg
+0.98 0.75 0.75 RG
+44.00 313.24 507.28 62.97 re
+B
+Q
+
+q
+0.88 0.22 0.28 rg
+44.00 313.24 3.50 62.97 re
+f
+Q
+
+BT
+0.75 0.15 0.2 rg
+/F1 9 Tf
+56.00 362.22 Td
+([SECURITY] Platform Security Policies) Tj
+ET
+
+BT
+0.18 0.22 0.28 rg
+/F2 8.5 Tf
+56.00 343.72 Td
+(MeritSphere implements Defense-in-Depth: Helmet.js for security headers \(X-Frame-Options,) Tj
+ET
+
+BT
+0.18 0.22 0.28 rg
+/F2 8.5 Tf
+56.00 331.39 Td
+(Content-Security-Policy\), Express rate limiters to deter brute-force attacks, JSON payload size bounds \(10MB\) to) Tj
+ET
+
+BT
+0.18 0.22 0.28 rg
+/F2 8.5 Tf
+56.00 319.07 Td
+(prevent denial-of-service, and granular Role-Based Access Control on all administrative routes.) Tj
+ET
+
+q
+0.85 0.88 0.92 rg
+44 38 507.28 0.75 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F2 7.5 Tf
+44 26 Td
+(Web Technology Lab  -  Final Term Project Submission) Tj
+ET
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+486.28 26 Td
+(Page 5 of 12) Tj
+ET
+
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 16 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+18 0 obj
+<< /Length 5678 >>
+stream
+q
+0.31 0.27 0.90 rg
+44 807.89 507.28 1.5 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+44 813.89 Td
+(MERITSPHERE  |  Full-Stack Codebase Architecture & Technical Implementation Manual) Tj
+ET
+
+q
+1 w
+0.96 0.97 0.99 rg
+0.85 0.88 0.92 RG
+44.00 745.89 507.28 36.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 745.89 4.50 36.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 767.89 Td
+(SECTION 4) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 12.5 Tf
+56.00 753.89 Td
+(Core Algorithmic Engines & Business Logic) Tj
+ET
+
+BT
+0.4 0.45 0.53 rg
+/F3 9 Tf
+44.00 728.89 Td
+(Mathematical formulations for student matching, eligibility, and application readiness.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 697.84 Td
+(4.1 Scholarship Matching Algorithm \(matchingService.ts\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 694.84 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 680.34 Td
+(The matching engine calculates a composite compatibility score \(0 - 100%\) between a student profile and a) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 666.57 Td
+(scholarship listing across 5 weighted dimensions:) Tj
+ET
+
+q
+0.1 0.15 0.25 rg
+44.00 639.29 507.28 20.00 re
+f
+Q
+
+BT
+1 1 1 rg
+/F1 8 Tf
+50.00 645.29 Td
+(Dimension) Tj
+ET
+
+BT
+1 1 1 rg
+/F1 8 Tf
+170.00 645.29 Td
+(Weight) Tj
+ET
+
+BT
+1 1 1 rg
+/F1 8 Tf
+240.00 645.29 Td
+(Evaluation Logic) Tj
+ET
+
+q
+0.5 w
+1 1 1 rg
+0.88 0.91 0.94 RG
+44.00 621.29 507.28 18.00 re
+B
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+50.00 626.79 Td
+(1. Degree Level Match) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+170.00 626.79 Td
+(25 Points) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+240.00 626.79 Td
+(Exact or substring match between student preferred degree and scholarship degree level.) Tj
+ET
+
+q
+0.5 w
+0.97 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 603.29 507.28 18.00 re
+B
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+50.00 608.79 Td
+(2. Field of Study & Skills) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+170.00 608.79 Td
+(25 Points) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+240.00 608.79 Td
+(Full points for field alignment or partial points \(15\) for relevant skills overlap.) Tj
+ET
+
+q
+0.5 w
+1 1 1 rg
+0.88 0.91 0.94 RG
+44.00 585.29 507.28 18.00 re
+B
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+50.00 590.79 Td
+(3. Academic GPA Tier) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+170.00 590.79 Td
+(20 Points) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+240.00 590.79 Td
+(Full points if student GPA >= min GPA; partial points \(8\) if within 0.20 threshold.) Tj
+ET
+
+q
+0.5 w
+0.97 0.98 0.99 rg
+0.88 0.91 0.94 RG
+44.00 567.29 507.28 18.00 re
+B
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+50.00 572.79 Td
+(4. Country Preference) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+170.00 572.79 Td
+(15 Points) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+240.00 572.79 Td
+(Matches if destination country is in student preference list or open to all.) Tj
+ET
+
+q
+0.5 w
+1 1 1 rg
+0.88 0.91 0.94 RG
+44.00 549.29 507.28 18.00 re
+B
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+50.00 554.79 Td
+(5. Language Qualification) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+170.00 554.79 Td
+(15 Points) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F2 8 Tf
+240.00 554.79 Td
+(Evaluates IELTS \(min 6.5\) and TOEFL \(min 80\) against scholarship criteria.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 521.29 Td
+(4.2 Deterministic Eligibility Engine \(eligibilityService.ts\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 518.29 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 503.79 Td
+(Unlike matching \(which provides a recommendation ranking\), eligibility is a deterministic gatekeeper. It) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 490.02 Td
+(evaluates 4 binary criteria: GPA threshold, degree level compliance, academic field requirement, and) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 476.24 Td
+(mandatory language cutoff. If GPA or degree criteria fail, the applicant is flagged as Not Eligible. If) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 462.47 Td
+(all 4 pass, the status is Eligible; otherwise, Partially Eligible.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 435.19 Td
+(4.3 Document & Application Readiness Calculator \(readinessService.ts\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 432.19 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 417.69 Td
+(The readiness engine calculates a 100-point composite score determining an applicant's preparedness to) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 403.92 Td
+(submit a winning application:) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 387.64 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 387.64 Td
+(Profile Completeness \(30%\): ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+187.04 387.64 Td
+(Evaluates whether the student has completed at least 80% of their academic) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 374.59 Td
+(profile.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 359.54 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 359.54 Td
+(Mandatory Vault Documents \(40%\): ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+210.44 359.54 Td
+(Computes the proportion of required documents \(TRANSCRIPT, CV, SOP, LOR\)) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 346.49 Td
+(uploaded to the vault.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 331.44 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 331.44 Td
+(Academic Eligibility \(20%\): ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+187.04 331.44 Td
+(Grants 20 points if the student meets all core prerequisites.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 316.39 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 316.39 Td
+(Application Deadline Buffer \(10%\): ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+219.80 316.39 Td
+(Awards 10 points if the scholarship application window remains active.) Tj
+ET
+
+q
+0.85 0.88 0.92 rg
+44 38 507.28 0.75 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F2 7.5 Tf
+44 26 Td
+(Web Technology Lab  -  Final Term Project Submission) Tj
+ET
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+486.28 26 Td
+(Page 6 of 12) Tj
+ET
+
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 18 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+20 0 obj
+<< /Length 5541 >>
+stream
+q
+0.31 0.27 0.90 rg
+44 807.89 507.28 1.5 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+44 813.89 Td
+(MERITSPHERE  |  Full-Stack Codebase Architecture & Technical Implementation Manual) Tj
+ET
+
+q
+1 w
+0.96 0.97 0.99 rg
+0.85 0.88 0.92 RG
+44.00 745.89 507.28 36.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 745.89 4.50 36.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 767.89 Td
+(SECTION 5) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 12.5 Tf
+56.00 753.89 Td
+(Backend API Controllers & Route Contracts) Tj
+ET
+
+BT
+0.4 0.45 0.53 rg
+/F3 9 Tf
+44.00 728.89 Td
+(RESTful endpoint implementations orchestrating database queries and business logic.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 697.84 Td
+(5.1 Authentication Controller \(authController.ts\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 694.84 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 680.34 Td
+(Handles user registration, authentication, token issuance, and profile retrieval. During registration, it) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 666.57 Td
+(atomically creates the User document and either a StudentProfile \(with initial GPA 2.00+\) or a) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 652.79 Td
+(ProviderProfile depending on the requested role.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 625.52 Td
+(5.2 Scholarship Controller \(scholarshipController.ts\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 622.52 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 608.02 Td
+(Exposes endpoints for catalog search, filtering, and detail inspection:) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 591.74 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 591.74 Td
+(GET /api/scholarships: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+163.64 591.74 Td
+(Retrieves approved scholarships with search query, country, degree level, and) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 578.69 Td
+(pagination.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 563.64 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 563.64 Td
+(GET /api/scholarships/:id: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+182.36 563.64 Td
+(Retrieves detailed scholarship listing including university metadata,) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 550.59 Td
+(eligibility, and match scores.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 535.54 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 535.54 Td
+(GET /api/scholarships/matched: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+201.08 535.54 Td
+(Computes personalized match scores for the authenticated student across all) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 522.49 Td
+(live scholarships.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 496.44 Td
+(5.3 Provider Controller \(providerController.ts\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 493.44 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 478.94 Td
+(Empowers scholarship providers to manage their institutional offerings:) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 462.67 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 462.67 Td
+(POST /api/provider/scholarships: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+210.44 462.67 Td
+(Submits a new scholarship proposal for administrative review.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 447.62 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 447.62 Td
+(PATCH /api/provider/applications/:id: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+233.84 447.62 Td
+(Updates an applicant review stage \(Under Review, Shortlisted,) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 434.57 Td
+(Interview, Selected, Rejected\).) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 419.52 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 419.52 Td
+(GET /api/provider/monthly-report: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+215.12 419.52 Td
+(Computes period-specific analytics, monthly application trajectory) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 406.47 Td
+(trends, and conversion rates.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 380.42 Td
+(5.4 Administrator Controller \(adminController.ts\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 377.42 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 362.92 Td
+(Provides superuser oversight and platform governance:) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 346.64 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 346.64 Td
+(PATCH /api/admin/scholarships/:id/approve: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+257.24 346.64 Td
+(Approves a provider proposal and publishes it to the public) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 333.59 Td
+(catalog.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 318.54 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 318.54 Td
+(PATCH /api/admin/scholarships/:id/decline: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+257.24 318.54 Td
+(Declines a proposal with structured feedback remarks delivered) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 305.49 Td
+(to the provider.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 290.44 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 290.44 Td
+(PATCH /api/admin/providers/:id/verify: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+238.52 290.44 Td
+(Toggles institutional accreditation and verification badges.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 275.39 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 275.39 Td
+(GET /api/admin/monthly-report: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+201.08 275.39 Td
+(Generates platform-wide monthly audit telemetry including country breakdown) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 262.34 Td
+(and provider performance.) Tj
+ET
+
+q
+0.85 0.88 0.92 rg
+44 38 507.28 0.75 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F2 7.5 Tf
+44 26 Td
+(Web Technology Lab  -  Final Term Project Submission) Tj
+ET
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+486.28 26 Td
+(Page 7 of 12) Tj
+ET
+
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 20 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+22 0 obj
+<< /Length 3938 >>
+stream
+q
+0.31 0.27 0.90 rg
+44 807.89 507.28 1.5 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+44 813.89 Td
+(MERITSPHERE  |  Full-Stack Codebase Architecture & Technical Implementation Manual) Tj
+ET
+
+q
+1 w
+0.96 0.97 0.99 rg
+0.85 0.88 0.92 RG
+44.00 745.89 507.28 36.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 745.89 4.50 36.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 767.89 Td
+(SECTION 6) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 12.5 Tf
+56.00 753.89 Td
+(Frontend Architecture & Client State Hydration) Tj
+ET
+
+BT
+0.4 0.45 0.53 rg
+/F3 9 Tf
+44.00 728.89 Td
+(Reactive component tree, client-side routing, and type-safe HTTP communication.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 697.84 Td
+(6.1 React 18 & Routing Infrastructure) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 694.84 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 680.34 Td
+(The frontend entrypoint is client/src/main.tsx, rendering the root App component inside a BrowserRouter) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 666.57 Td
+(with basename /MeritSphere_WT. The App component wraps the application in an AuthProvider and mounts the) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 652.79 Td
+(ScrollToTop listener, ensuring that navigating between pages always positions the browser window at the) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 639.02 Td
+(top \(0, 0\).) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 611.74 Td
+(6.2 Authentication Context \(AuthContext.tsx\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 608.74 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 594.24 Td
+(The AuthContext provides global user state, token hydration, and authentication helpers:) Tj
+ET
+
+q
+1 w
+0.97 0.98 0.99 rg
+0.85 0.88 0.92 RG
+44.00 465.37 507.28 121.60 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 465.37 3.00 121.60 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F5 8.5 Tf
+54.00 570.97 Td
+(AUTH CONTEXT INTERFACE) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+47.00 562.97 504.28 0.50 re
+f
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 550.97 Td
+(interface AuthContextType {) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 539.77 Td
+(  user: User | null;) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 528.57 Td
+(  token: string | null;) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 517.37 Td
+(  login: \(email: string, pass: string\) => Promise<void>;) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 506.16 Td
+(  logout: \(\) => void;) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 494.96 Td
+(  register: \(data: RegisterData\) => Promise<void>;) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 483.76 Td
+(  loading: boolean;) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 472.56 Td
+(}) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 447.87 Td
+(On mount, the context reads meritsphere_token from localStorage, dispatches api.auth.getMe\(\), and) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 434.09 Td
+(automatically hydrates user profile data.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 406.82 Td
+(6.3 Centralized Type-Safe API Client \(api/index.ts\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 403.82 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 389.32 Td
+(All HTTP requests are channeled through an Axios instance with request and response interceptors:) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 373.04 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 373.04 Td
+(Request Interceptor: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+154.28 373.04 Td
+(Automatically reads meritsphere_token and injects Authorization: Bearer <token> into) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 359.99 Td
+(all outgoing requests.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 344.94 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 344.94 Td
+(Response Interceptor: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+158.96 344.94 Td
+(Catches HTTP 401 Unauthorized errors and clears expired tokens from local storage.) Tj
+ET
+
+q
+0.85 0.88 0.92 rg
+44 38 507.28 0.75 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F2 7.5 Tf
+44 26 Td
+(Web Technology Lab  -  Final Term Project Submission) Tj
+ET
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+486.28 26 Td
+(Page 8 of 12) Tj
+ET
+
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 22 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+24 0 obj
+<< /Length 3161 >>
+stream
+q
+0.31 0.27 0.90 rg
+44 807.89 507.28 1.5 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+44 813.89 Td
+(MERITSPHERE  |  Full-Stack Codebase Architecture & Technical Implementation Manual) Tj
+ET
+
+q
+1 w
+0.96 0.97 0.99 rg
+0.85 0.88 0.92 RG
+44.00 745.89 507.28 36.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 745.89 4.50 36.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 767.89 Td
+(SECTION 7) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 12.5 Tf
+56.00 753.89 Td
+(Student Portal Modules & User Workflow) Tj
+ET
+
+BT
+0.4 0.45 0.53 rg
+/F3 9 Tf
+44.00 728.89 Td
+(Interactive user experience for discovery, readiness tracking, and application management.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 697.84 Td
+(7.1 Student Dashboard \(StudentDashboard.tsx\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 694.84 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 680.34 Td
+(The central command center for student scholars. Displays top KPI counters \(Applications, Saved Grants,) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 666.57 Td
+(Vault Documents, Earned Badges\), personalized scholarship matches ranked by compatibility percentage, a) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 652.79 Td
+(readiness checklist, and an active application pipeline tracker.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 625.52 Td
+(7.2 Catalog Discovery & Search Engine \(ScholarshipsPage.tsx\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 622.52 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 608.02 Td
+(Features real-time text search and multi-faceted filtering by degree level \(Bachelors, Masters, PhD\),) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 594.24 Td
+(destination continent, field of study, funding type, and minimum GPA threshold. Supports multi-field) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 580.47 Td
+(sorting by deadline, funding amount, and compatibility.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 553.19 Td
+(7.3 Scholarship Detail & Application Modal \(ScholarshipDetailPage.tsx\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 550.19 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 535.69 Td
+(Displays comprehensive scholarship criteria, host university ranking, eligibility breakdown, and required) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 521.92 Td
+(documents. Features an instant One-Click Apply workflow that links uploaded vault documents to the) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 508.14 Td
+(submission.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 480.87 Td
+(7.4 Document Vault Manager \(DocumentVaultPage.tsx\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 477.87 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 463.37 Td
+(A centralized repository where students upload, categorize, and verify their academic credentials) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 449.59 Td
+(\(Transcripts, CVs, Statements of Purpose, Recommendation Letters\). Warns users when required documents are) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 435.82 Td
+(missing or nearing expiration.) Tj
+ET
+
+q
+0.85 0.88 0.92 rg
+44 38 507.28 0.75 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F2 7.5 Tf
+44 26 Td
+(Web Technology Lab  -  Final Term Project Submission) Tj
+ET
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+486.28 26 Td
+(Page 9 of 12) Tj
+ET
+
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 24 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+26 0 obj
+<< /Length 4754 >>
+stream
+q
+0.31 0.27 0.90 rg
+44 807.89 507.28 1.5 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+44 813.89 Td
+(MERITSPHERE  |  Full-Stack Codebase Architecture & Technical Implementation Manual) Tj
+ET
+
+q
+1 w
+0.96 0.97 0.99 rg
+0.85 0.88 0.92 RG
+44.00 745.89 507.28 36.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 745.89 4.50 36.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 767.89 Td
+(SECTION 8) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 12.5 Tf
+56.00 753.89 Td
+(Provider & Administrator Command Centers) Tj
+ET
+
+BT
+0.4 0.45 0.53 rg
+/F3 9 Tf
+44.00 728.89 Td
+(Structured review pipelines, multi-field sorting, and administrative governance.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 697.84 Td
+(8.1 Provider Dashboard \(ProviderDashboard.tsx\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 694.84 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 680.34 Td
+(Structured into 4 organized workspaces:) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 664.07 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 664.07 Td
+(Overview Tab: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+121.52 664.07 Td
+(Circular acceptance rate gauge, pending review shortcuts, and key performance counters.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 649.02 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 649.02 Td
+(Scholarships Tab: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+140.24 649.02 Td
+(Search bar, status filter pills \(ALL, APPROVED, PENDING, REJECTED\), and multi-field) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 635.97 Td
+(sorting \(Newest, Deadline, Most Applicants, GPA, Title\).) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 620.92 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 620.92 Td
+(Applicants Explorer Tab: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+173.00 620.92 Td
+(Search input, scholarship selector, decision stage filter \(Under Review,) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 607.87 Td
+(Shortlisted, Interview, Selected, Rejected\), and sorting by Readiness Score, GPA, Submission Date, and) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 594.82 Td
+(Name.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 579.77 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 579.77 Td
+(Monthly Report Tab: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+149.60 579.77 Td
+(Integrated monthly reporting module with period selectors and print-to-PDF actions.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 553.72 Td
+(8.2 Administrator Command Center \(AdminDashboard.tsx\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 550.72 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 536.22 Td
+(Organized into 6 administrative oversight tabs:) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 519.94 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 519.94 Td
+(System Analytics Tab: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+158.96 519.94 Td
+(Visualizes stage funnels, geographic destination popularity, and platform growth) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 506.89 Td
+(telemetry.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 491.84 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 491.84 Td
+(Scholarships & Proposals Tab: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+196.40 491.84 Td
+(Inspect incoming proposals in a full-screen zero-peeking modal. Approve into) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 478.79 Td
+(the global catalog or decline with feedback.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 463.74 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 463.74 Td
+(Applications Explorer Tab: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+182.36 463.74 Td
+(Global dossier viewer tracking student applications across all providers with) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 450.69 Td
+(multi-field academic sorting.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 435.64 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 435.64 Td
+(Platform User Directory: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+173.00 435.64 Td
+(Full user directory with role filtering, search, and one-click provider) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 422.59 Td
+(accreditation toggle.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 407.54 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 407.54 Td
+(Security Audit Trail: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+158.96 407.54 Td
+(Chronological security log tracking logins, verifications, proposals, and IP) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 394.49 Td
+(coordinates.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 379.44 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 379.44 Td
+(Monthly Audit Report Tab: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+177.68 379.44 Td
+(Executive platform-wide monthly report with vector charts and conversion ledgers.) Tj
+ET
+
+q
+0.85 0.88 0.92 rg
+44 38 507.28 0.75 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F2 7.5 Tf
+44 26 Td
+(Web Technology Lab  -  Final Term Project Submission) Tj
+ET
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+486.28 26 Td
+(Page 10 of 12) Tj
+ET
+
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 26 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+28 0 obj
+<< /Length 4258 >>
+stream
+q
+0.31 0.27 0.90 rg
+44 807.89 507.28 1.5 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+44 813.89 Td
+(MERITSPHERE  |  Full-Stack Codebase Architecture & Technical Implementation Manual) Tj
+ET
+
+q
+1 w
+0.96 0.97 0.99 rg
+0.85 0.88 0.92 RG
+44.00 745.89 507.28 36.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 745.89 4.50 36.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 767.89 Td
+(SECTION 9) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 12.5 Tf
+56.00 753.89 Td
+(Monthly Reporting Engine & Print-to-PDF Architecture) Tj
+ET
+
+BT
+0.4 0.45 0.53 rg
+/F3 9 Tf
+44.00 728.89 Td
+(Executive analytics module with vector data visualizations and publication print styling.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 697.84 Td
+(9.1 Shared Report Component \(MonthlyReportSegment.tsx\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 694.84 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 680.34 Td
+(A unified reporting component shared by Provider and Administrator dashboards:) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 664.07 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 664.07 Td
+(Temporal Controls: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+144.92 664.07 Td
+(Month and year dropdown selectors alongside quick presets \(Current Month, Previous) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 651.02 Td
+(Month, Q4 Overview\).) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 635.97 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 635.97 Td
+(KPI Metric Tiles: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+140.24 635.97 Td
+(Period Applications Received, Accepted Scholars, Overall Acceptance Rate, and Active) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 622.92 Td
+(Programs.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 607.87 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 607.87 Td
+(Vector SVG Trajectory Chart: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+191.72 607.87 Td
+(Dual-series area chart tracking monthly submission volume against successful) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 594.82 Td
+(acceptances.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 579.77 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 579.77 Td
+(Decision Funnel Distribution: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+196.40 579.77 Td
+(Segmented bar visualization charting applicant progression across all review) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 566.72 Td
+(stages.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 551.67 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 551.67 Td
+(Itemized Program Ledger: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+173.00 551.67 Td
+(Sortable table detailing applications, acceptances, conversion rates, and) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 538.62 Td
+(readiness metrics.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 512.57 Td
+(9.2 Publication-Grade @media print Architecture) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 509.57 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 495.07 Td
+(In client/src/index.css, dedicated print stylesheet rules guarantee that calling window.print\(\) outputs a) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 481.29 Td
+(pristine, publication-grade executive audit document:) Tj
+ET
+
+q
+1 w
+0.97 0.98 0.99 rg
+0.85 0.88 0.92 RG
+44.00 363.62 507.28 110.40 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 363.62 3.00 110.40 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F5 8.5 Tf
+54.00 458.02 Td
+(PRINT STYLESHEET ARCHITECTURE \(index.css\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+47.00 450.02 504.28 0.50 re
+f
+Q
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 438.02 Td
+(@media print {) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 426.82 Td
+(  nav, header, footer, button, .no-print { display: none !important; }) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 415.62 Td
+(  body { background: #FFFFFF !important; color: #000000 !important; }) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 404.42 Td
+(  .print-only { display: block !important; }) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 393.22 Td
+(  .report-segment-container { border: none !important; box-shadow: none !important; }) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 382.02 Td
+(  @page { size: A4 portrait; margin: 15mm; }) Tj
+ET
+
+BT
+0.15 0.2 0.28 rg
+/F4 8 Tf
+54.00 370.82 Td
+(}) Tj
+ET
+
+q
+0.85 0.88 0.92 rg
+44 38 507.28 0.75 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F2 7.5 Tf
+44 26 Td
+(Web Technology Lab  -  Final Term Project Submission) Tj
+ET
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+486.28 26 Td
+(Page 11 of 12) Tj
+ET
+
+endstream
+endobj
+29 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 28 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+30 0 obj
+<< /Length 3995 >>
+stream
+q
+0.31 0.27 0.90 rg
+44 807.89 507.28 1.5 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+44 813.89 Td
+(MERITSPHERE  |  Full-Stack Codebase Architecture & Technical Implementation Manual) Tj
+ET
+
+q
+1 w
+0.96 0.97 0.99 rg
+0.85 0.88 0.92 RG
+44.00 745.89 507.28 36.00 re
+B
+Q
+
+q
+0.31 0.27 0.9 rg
+44.00 745.89 4.50 36.00 re
+f
+Q
+
+BT
+0.31 0.27 0.9 rg
+/F1 8 Tf
+56.00 767.89 Td
+(SECTION 10) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 12.5 Tf
+56.00 753.89 Td
+(Build Automation, Vitest Testing & Deployment Scripts) Tj
+ET
+
+BT
+0.4 0.45 0.53 rg
+/F3 9 Tf
+44.00 728.89 Td
+(Zero-configuration Windows launchers, automated packaging, and unit test suites.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 697.84 Td
+(10.1 One-Click Windows Launcher \(run_fullstack.bat\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 694.84 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 680.34 Td
+(A single batch script in the project root that starts the complete system with a single double-click:) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 664.07 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 664.07 Td
+(Environment Validation: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+168.32 664.07 Td
+(Verifies that Node.js and npm are installed on the host system.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 649.02 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 649.02 Td
+(Automatic Package Resolution: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+196.40 649.02 Td
+(Checks for node_modules in root, server, and client; automatically executes) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 635.97 Td
+(npm install if missing.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 620.92 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 620.92 Td
+(Dual-Process Spawning: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+163.64 620.92 Td
+(Spawns both backend server \(port 5000\) and frontend development server \(port 5173\).) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 605.87 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 605.87 Td
+(Browser Auto-Launch: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+154.28 605.87 Td
+(Automatically opens http://localhost:5173/MeritSphere_WT/ in the default browser.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 579.82 Td
+(10.2 Automated Unit Testing Suite \(Vitest\)) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 576.82 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 562.32 Td
+(Unit tests in server/src/tests/ validate core algorithms against deterministic expectations:) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 546.04 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 546.04 Td
+(readiness.test.ts: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+144.92 546.04 Td
+(Validates readiness score calculations, missing document detection, and completion) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+56.00 532.99 Td
+(thresholds.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 517.94 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 517.94 Td
+(matching.test.ts: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+140.24 517.94 Td
+(Tests composite match scoring across GPA tiers, degree levels, and field alignment.) Tj
+ET
+
+BT
+0.31 0.27 0.9 rg
+/F1 9 Tf
+48.00 502.89 Td
+(-) Tj
+ET
+
+BT
+0.05 0.12 0.2 rg
+/F1 9 Tf
+56.00 502.89 Td
+(eligibility.test.ts: ) Tj
+ET
+
+BT
+0.2 0.25 0.32 rg
+/F2 9 Tf
+154.28 502.89 Td
+(Confirms strict gatekeeper evaluations and missing criteria error reporting.) Tj
+ET
+
+BT
+0.04 0.1 0.18 rg
+/F1 11 Tf
+44.00 476.84 Td
+(10.3 Automated Submission Packaging) Tj
+ET
+
+q
+0.88 0.91 0.94 rg
+44.00 473.84 507.28 0.75 re
+f
+Q
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 459.34 Td
+(The package script in root package.json utilizes PowerShell to generate a clean, production-grade) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 445.57 Td
+(submission zip \(MeritSphere_Submission.zip\) while excluding node_modules, .git, and temporary build) Tj
+ET
+
+BT
+0.15 0.2 0.25 rg
+/F2 9.5 Tf
+44.00 431.79 Td
+(caches.) Tj
+ET
+
+q
+0.85 0.88 0.92 rg
+44 38 507.28 0.75 re
+f
+Q
+BT
+0.40 0.45 0.53 rg
+/F2 7.5 Tf
+44 26 Td
+(Web Technology Lab  -  Final Term Project Submission) Tj
+ET
+BT
+0.40 0.45 0.53 rg
+/F1 7.5 Tf
+486.28 26 Td
+(Page 12 of 12) Tj
+ET
+
+endstream
+endobj
+31 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 30 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> >>
+endobj
+xref
+0 32
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000193 00000 n 
+0000000268 00000 n 
+0000000338 00000 n 
+0000000416 00000 n 
+0000000484 00000 n 
+0000000557 00000 n 
+0000005059 00000 n 
+0000005231 00000 n 
+0000010275 00000 n 
+0000010449 00000 n 
+0000017360 00000 n 
+0000017534 00000 n 
+0000024353 00000 n 
+0000024527 00000 n 
+0000028943 00000 n 
+0000029117 00000 n 
+0000034848 00000 n 
+0000035022 00000 n 
+0000040616 00000 n 
+0000040790 00000 n 
+0000044781 00000 n 
+0000044955 00000 n 
+0000048169 00000 n 
+0000048343 00000 n 
+0000053150 00000 n 
+0000053324 00000 n 
+0000057635 00000 n 
+0000057809 00000 n 
+0000061857 00000 n 
+trailer
+<< /Size 32 /Root 1 0 R >>
+startxref
+62031
+%%EOF

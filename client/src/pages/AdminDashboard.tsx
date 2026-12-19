@@ -23,8 +23,11 @@ import {
   Check,
   X,
   ExternalLink,
-  Eye
+  Eye,
+  BarChart3,
+  ArrowUpDown
 } from 'lucide-react';
+import { MonthlyReportSegment } from '../components/MonthlyReportSegment.js';
 
 export const AdminDashboard: React.FC = () => {
   const { user } = useAuth();
@@ -36,14 +39,20 @@ export const AdminDashboard: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   // Active navigation tab
-  const [activeTab, setActiveTab] = useState<'analytics' | 'scholarships' | 'applications' | 'users' | 'audit'>('analytics');
+  const [activeTab, setActiveTab] = useState<'analytics' | 'scholarships' | 'applications' | 'users' | 'audit' | 'reports'>('analytics');
 
-  // Filters
+  // Filters & Sorting
   const [roleFilter, setRoleFilter] = useState('ALL');
+  const [userSearch, setUserSearch] = useState('');
+  const [userSort, setUserSort] = useState<'newest' | 'name' | 'email' | 'role'>('newest');
+
   const [scholarshipFilter, setScholarshipFilter] = useState<'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED'>('ALL');
   const [scholarshipSearch, setScholarshipSearch] = useState('');
+  const [scholarshipSort, setScholarshipSort] = useState<'newest' | 'deadline' | 'applicants' | 'gpa' | 'title'>('newest');
+
   const [applicationFilter, setApplicationFilter] = useState('ALL');
   const [applicationSearch, setApplicationSearch] = useState('');
+  const [applicationSort, setApplicationSort] = useState<'date' | 'readiness' | 'gpa' | 'name' | 'scholarship'>('date');
 
   // Action state
   const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
@@ -180,6 +189,22 @@ export const AdminDashboard: React.FC = () => {
     return true;
   });
 
+  const sortedScholarships = [...filteredScholarships].sort((a, b) => {
+    switch (scholarshipSort) {
+      case 'deadline':
+        return new Date(a.applicationDeadline || 0).getTime() - new Date(b.applicationDeadline || 0).getTime();
+      case 'applicants':
+        return ((b._count?.applications || 0) - (a._count?.applications || 0));
+      case 'gpa':
+        return (b.minGpa || 0) - (a.minGpa || 0);
+      case 'title':
+        return a.title.localeCompare(b.title);
+      case 'newest':
+      default:
+        return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
+    }
+  });
+
   const filteredApplications = applications.filter(app => {
     if (applicationFilter !== 'ALL' && app.status !== applicationFilter) {
       return false;
@@ -197,9 +222,47 @@ export const AdminDashboard: React.FC = () => {
     return true;
   });
 
-  const filteredUsers = roleFilter === 'ALL'
-    ? users
-    : users.filter(u => u.role === roleFilter);
+  const sortedApplications = [...filteredApplications].sort((a, b) => {
+    switch (applicationSort) {
+      case 'readiness':
+        return (b.readinessScore || 0) - (a.readinessScore || 0);
+      case 'gpa':
+        return (((b.student as any)?.studentProfile?.gpa || 0) - ((a.student as any)?.studentProfile?.gpa || 0));
+      case 'name':
+        return ((a.student?.name || '').localeCompare(b.student?.name || ''));
+      case 'scholarship':
+        return ((a.scholarship?.title || '').localeCompare(b.scholarship?.title || ''));
+      case 'date':
+      default:
+        return new Date(b.applicationDate).getTime() - new Date(a.applicationDate).getTime();
+    }
+  });
+
+  const filteredUsers = users.filter(u => {
+    if (roleFilter !== 'ALL' && u.role !== roleFilter) return false;
+    if (userSearch.trim()) {
+      const q = userSearch.toLowerCase();
+      const matchName = u.name?.toLowerCase().includes(q);
+      const matchEmail = u.email?.toLowerCase().includes(q);
+      const matchOrg = u.providerProfile?.organizationName?.toLowerCase().includes(q);
+      if (!matchName && !matchEmail && !matchOrg) return false;
+    }
+    return true;
+  });
+
+  const sortedUsers = [...filteredUsers].sort((a, b) => {
+    switch (userSort) {
+      case 'name':
+        return (a.name || '').localeCompare(b.name || '');
+      case 'email':
+        return (a.email || '').localeCompare(b.email || '');
+      case 'role':
+        return (a.role || '').localeCompare(b.role || '');
+      case 'newest':
+      default:
+        return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
+    }
+  });
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -336,6 +399,18 @@ export const AdminDashboard: React.FC = () => {
           <Activity className="w-4 h-4" />
           <span>Audit Trail ({auditLogs.length})</span>
         </button>
+
+        <button
+          onClick={() => setActiveTab('reports')}
+          className={`pb-3 border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap ${
+            activeTab === 'reports'
+              ? 'border-indigo-600 text-[#0A192F] dark:text-indigo-400 font-extrabold'
+              : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-[#0A192F] dark:hover:text-slate-200'
+          }`}
+        >
+          <BarChart3 className="w-4 h-4" />
+          <span>Monthly Audit Report</span>
+        </button>
       </div>
 
       {/* Tab 1: System Analytics & Funnels */}
@@ -431,8 +506,8 @@ export const AdminDashboard: React.FC = () => {
               </div>
             </div>
 
-            {/* Filter Bar & Search */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+            {/* Filter Bar, Search & Sort */}
+            <div className="flex flex-col md:flex-row md:items-center gap-3 pt-2 border-t border-slate-200/80 dark:border-slate-800">
               <div className="relative flex-1">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
@@ -459,17 +534,35 @@ export const AdminDashboard: React.FC = () => {
                   </button>
                 ))}
               </div>
+
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-slate-600 dark:text-slate-400 flex items-center gap-1">
+                  <ArrowUpDown className="w-3.5 h-3.5" />
+                  Sort:
+                </span>
+                <select
+                  value={scholarshipSort}
+                  onChange={e => setScholarshipSort(e.target.value as any)}
+                  className="text-xs font-bold p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[#0A192F] dark:text-white focus:outline-none shadow-2xs"
+                >
+                  <option value="newest">Newest Added</option>
+                  <option value="deadline">Upcoming Deadline</option>
+                  <option value="applicants">Most Applicants</option>
+                  <option value="gpa">Minimum GPA (Highest)</option>
+                  <option value="title">Program Title (A-Z)</option>
+                </select>
+              </div>
             </div>
           </div>
 
           {/* Scholarship List */}
-          {filteredScholarships.length === 0 ? (
+          {sortedScholarships.length === 0 ? (
             <div className="text-center py-16 bg-[#F8FAFC] dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs font-medium">
               No scholarships or proposals match your selected criteria.
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4">
-              {filteredScholarships.map(sch => {
+              {sortedScholarships.map(sch => {
                 const isPending = sch.approvalStatus === 'PENDING';
                 const isApproved = sch.approvalStatus === 'APPROVED';
                 const isRejected = sch.approvalStatus === 'REJECTED';
@@ -644,8 +737,8 @@ export const AdminDashboard: React.FC = () => {
               </div>
             </div>
 
-            {/* Filter and Search */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+            {/* Filter, Search & Sort */}
+            <div className="flex flex-col md:flex-row md:items-center gap-3 pt-2 border-t border-slate-200/80 dark:border-slate-800">
               <div className="relative flex-1">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
@@ -673,12 +766,30 @@ export const AdminDashboard: React.FC = () => {
                   <option value="Rejected">Rejected</option>
                 </select>
               </div>
+
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-slate-600 dark:text-slate-400 flex items-center gap-1">
+                  <ArrowUpDown className="w-3.5 h-3.5" />
+                  Sort:
+                </span>
+                <select
+                  value={applicationSort}
+                  onChange={e => setApplicationSort(e.target.value as any)}
+                  className="text-xs font-bold p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[#0A192F] dark:text-white focus:outline-none shadow-2xs"
+                >
+                  <option value="date">Latest Submission</option>
+                  <option value="readiness">Highest Readiness Score</option>
+                  <option value="gpa">Highest Student GPA</option>
+                  <option value="name">Student Name (A-Z)</option>
+                  <option value="scholarship">Scholarship Name (A-Z)</option>
+                </select>
+              </div>
             </div>
           </div>
 
           {/* Applications Table */}
           <div className="bg-[#F8FAFC] dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
-            {filteredApplications.length === 0 ? (
+            {sortedApplications.length === 0 ? (
               <div className="text-center py-16 text-slate-500 dark:text-slate-400 text-xs font-medium">
                 No student applications match the query.
               </div>
@@ -697,7 +808,7 @@ export const AdminDashboard: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800">
-                    {filteredApplications.map(app => (
+                    {sortedApplications.map(app => (
                       <tr key={app.id} className="hover:bg-white/70 dark:hover:bg-slate-800/40 transition-colors">
                         {/* Student Info */}
                         <td className="p-4">
@@ -782,27 +893,63 @@ export const AdminDashboard: React.FC = () => {
       {/* Tab 4: Platform User Directory */}
       {activeTab === 'users' && (
         <div className="bg-[#F8FAFC] dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden space-y-4">
-          <div className="p-6 border-b border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h2 className="text-sm font-extrabold text-[#0A192F] dark:text-white uppercase tracking-wider">
-                Platform User Directory
-              </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 font-medium">Toggle accreditation and verification badges on scholarship providers.</p>
+          <div className="p-6 border-b border-slate-200/80 dark:border-slate-800 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-sm font-extrabold text-[#0A192F] dark:text-white uppercase tracking-wider">
+                  Platform User Directory
+                </h2>
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 font-medium">Toggle accreditation and verification badges on scholarship providers.</p>
+              </div>
+
+              <div className="px-3 py-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#0A192F] dark:text-white shadow-2xs">
+                Total Users: {users.length}
+              </div>
             </div>
 
-            {/* Filter by Role */}
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-[#0A192F] dark:text-slate-400">Role:</span>
-              <select
-                value={roleFilter}
-                onChange={e => setRoleFilter(e.target.value)}
-                className="text-xs font-bold p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[#0A192F] dark:text-white focus:outline-none shadow-2xs"
-              >
-                <option value="ALL">All Roles</option>
-                <option value="STUDENT">Students Only</option>
-                <option value="PROVIDER">Providers Only</option>
-                <option value="ADMIN">Admins Only</option>
-              </select>
+            {/* Filter, Search & Sort */}
+            <div className="flex flex-col md:flex-row md:items-center gap-3 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Search user name, email, or organization..."
+                  value={userSearch}
+                  onChange={e => setUserSearch(e.target.value)}
+                  className="w-full pl-9 pr-4 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[#0A192F] dark:text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 shadow-2xs"
+                />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-[#0A192F] dark:text-slate-400">Role:</span>
+                <select
+                  value={roleFilter}
+                  onChange={e => setRoleFilter(e.target.value)}
+                  className="text-xs font-bold p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[#0A192F] dark:text-white focus:outline-none shadow-2xs"
+                >
+                  <option value="ALL">All Roles</option>
+                  <option value="STUDENT">Students Only</option>
+                  <option value="PROVIDER">Providers Only</option>
+                  <option value="ADMIN">Admins Only</option>
+                </select>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-slate-600 dark:text-slate-400 flex items-center gap-1">
+                  <ArrowUpDown className="w-3.5 h-3.5" />
+                  Sort:
+                </span>
+                <select
+                  value={userSort}
+                  onChange={e => setUserSort(e.target.value as any)}
+                  className="text-xs font-bold p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[#0A192F] dark:text-white focus:outline-none shadow-2xs"
+                >
+                  <option value="newest">Recently Joined</option>
+                  <option value="name">Full Name (A-Z)</option>
+                  <option value="email">Email Address (A-Z)</option>
+                  <option value="role">Role</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -818,7 +965,7 @@ export const AdminDashboard: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800">
-                {filteredUsers.map(u => (
+                {sortedUsers.map(u => (
                   <tr key={u.id} className="hover:bg-white/70 dark:hover:bg-slate-800/40 transition-colors">
                     <td className="p-4 font-bold text-[#0A192F] dark:text-white">
                       {u.name}
@@ -909,6 +1056,16 @@ export const AdminDashboard: React.FC = () => {
             ))}
           </div>
         </div>
+      )}
+
+      {/* Tab 6: Monthly Audit Report & Executive Analytics */}
+      {activeTab === 'reports' && (
+        <MonthlyReportSegment
+          role="ADMIN"
+          analytics={analytics}
+          scholarships={scholarships}
+          applications={applications}
+        />
       )}
 
       {/* Proposal Dossier Inspection Modal - Zero-peeking full screen portal */}

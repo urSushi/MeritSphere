@@ -5,7 +5,8 @@ import {
   createScholarship,
   updateScholarship,
   deleteScholarship,
-  getProviderApplicants
+  getProviderApplicants,
+  getProviderMonthlyReport
 } from '../controllers/providerController.js';
 import { authMiddleware } from '../middleware/authMiddleware.js';
 import { requireRole } from '../middleware/roleMiddleware.js';
@@ -21,5 +22,6 @@ router.post('/scholarships', createScholarship);
 router.put('/scholarships/:id', updateScholarship);
 router.delete('/scholarships/:id', deleteScholarship);
 router.get('/applicants', getProviderApplicants);
+router.get('/monthly-report', getProviderMonthlyReport);
 
 export default router;

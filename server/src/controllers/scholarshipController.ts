@@ -66,10 +66,7 @@ export async function getScholarships(req: AuthenticatedRequest, res: Response) 
     }
 
     if (fieldOfStudy && typeof fieldOfStudy === 'string' && fieldOfStudy !== 'all') {
-      whereClause.OR = [
-        { fieldOfStudy: { contains: fieldOfStudy } },
-        { fieldOfStudy: 'All Fields' }
-      ];
+      whereClause.fieldOfStudy = { contains: fieldOfStudy };
     }
 
     if (minGpa && !isNaN(Number(minGpa))) {

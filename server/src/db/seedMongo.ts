@@ -19,11 +19,12 @@ import {
 export async function seedMongoDB() {
   const existingCount = await Scholarship.countDocuments();
   if (existingCount > 0) {
+    const studentHash = await bcrypt.hash('usmaan123', 10);
     await User.updateMany(
-      { email: 'alex@meritsphere.edu' },
-      { name: 'Usmaan Abdul Jaleel Shisha' }
+      { $or: [{ email: 'alex@meritsphere.edu' }, { email: 'usmaan@meritsphere.edu' }, { name: 'Usmaan Abdul Jaleel Shisha' }] },
+      { name: 'Usmaan Abdul Jaleel Shisha', email: 'usmaan@meritsphere.edu', passwordHash: studentHash }
     );
-    console.log(`[MongoDB] Database already seeded with ${existingCount} scholarships. Verified demo student Usmaan Abdul Jaleel Shisha.`);
+    console.log(`[MongoDB] Database already seeded with ${existingCount} scholarships. Verified demo student Usmaan Abdul Jaleel Shisha (usmaan@meritsphere.edu).`);
     
     // Check if university-specific scholarships are seeded
     const uniScholarshipCount = await Scholarship.countDocuments({ isUniversitySpecific: true });
@@ -40,14 +41,14 @@ export async function seedMongoDB() {
   console.log('[MongoDB] Seeding database with clean, enterprise global scholarship taxonomy...');
 
   // Hash demo passwords
-  const studentHash = await bcrypt.hash('alex123', 10);
+  const studentHash = await bcrypt.hash('usmaan123', 10);
   const providerHash = await bcrypt.hash('provider123', 10);
   const adminHash = await bcrypt.hash('admin123', 10);
 
   // 1. Create Default Users
   const studentUser = await User.create({
     name: 'Usmaan Abdul Jaleel Shisha',
-    email: 'alex@meritsphere.edu',
+    email: 'usmaan@meritsphere.edu',
     passwordHash: studentHash,
     role: 'STUDENT',
     phone: '+1 (555) 234-5678',
@@ -1016,7 +1017,7 @@ export async function seedDemoProposalsAndApplications() {
   }
 
   // 3. Ensure student applications exist for demo student
-  const student = await User.findOne({ email: 'alex@meritsphere.edu' });
+  const student = await User.findOne({ $or: [{ email: 'usmaan@meritsphere.edu' }, { email: 'alex@meritsphere.edu' }] });
   if (student) {
     const appsCount = await Application.countDocuments({ studentId: student._id });
     if (appsCount === 0) {

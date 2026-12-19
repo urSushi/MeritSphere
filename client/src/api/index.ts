@@ -159,12 +159,24 @@ export const api = {
     createScholarship: (data: any) => request<any>('/provider/scholarships', { method: 'POST', body: JSON.stringify(data) }),
     updateScholarship: (id: string, data: any) => request<any>(`/provider/scholarships/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
     deleteScholarship: (id: string) => request<any>(`/provider/scholarships/${id}`, { method: 'DELETE' }),
-    getApplicants: () => request<any[]>('/provider/applicants')
+    getApplicants: () => request<any[]>('/provider/applicants'),
+    getMonthlyReport: (month?: number, year?: number) => {
+      const q = new URLSearchParams();
+      if (month) q.set('month', month.toString());
+      if (year) q.set('year', year.toString());
+      return request<any>(`/provider/monthly-report?${q.toString()}`);
+    }
   },
 
   // Admin
   admin: {
     getAnalytics: () => request<any>('/admin/analytics'),
+    getMonthlyReport: (month?: number, year?: number) => {
+      const q = new URLSearchParams();
+      if (month) q.set('month', month.toString());
+      if (year) q.set('year', year.toString());
+      return request<any>(`/admin/monthly-report?${q.toString()}`);
+    },
     getUsers: (role?: string) => request<any[]>(`/admin/users${role ? `?role=${role}` : ''}`),
     verifyProvider: (id: string, isVerified: boolean) => request<any>(`/admin/verify-provider/${id}`, {
       method: 'PATCH',

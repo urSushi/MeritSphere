@@ -490,6 +490,65 @@ body.modal-open .floating-utility-bar {
   pointer-events: none !important;
 }
 
+/* ==========================================================================
+   Executive Report Print & PDF Export Architecture
+   Ensures pristine, publication-grade output on A4/Letter paper or PDF export.
+   ========================================================================== */
+@media print {
+  /* Hide all website chrome, navbars, sidebars, interactive buttons and controls */
+  header,
+  nav,
+  footer,
+  aside,
+  .floating-utility-bar,
+  .no-print,
+  button,
+  .btn,
+  .print\\:hidden {
+    display: none !important;
+  }
+
+  body,
+  html,
+  #root,
+  main {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #0A192F !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 11pt !important;
+  }
+
+  /* Force print color accuracy across modern browsers */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Report container styling in print */
+  .report-printable-area {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
+
 
 
 

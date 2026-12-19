@@ -13,6 +13,7 @@
     "build:client": "npm --prefix client run build",
     "build:server": "npm --prefix server run build",
     "build": "npm run build:server && npm run build:client",
+    "package": "powershell -ExecutionPolicy Bypass -Command \"$d = '..\\MeritSphere_Submission.zip'; if (Test-Path $d) { Remove-Item $d -Force }; $t = Join-Path $env:TEMP 'MeritSphere_Export'; if (Test-Path $t) { Remove-Item $t -Recurse -Force }; robocopy . (Join-Path $t 'MeritSphere') /E /XD node_modules .git dist uploads /XF *.log *.tmp | Out-Null; Compress-Archive -Path (Join-Path $t 'MeritSphere') -DestinationPath $d -CompressionLevel Optimal; Remove-Item $t -Recurse -Force; Write-Host 'Packaged clean submission to ..\\MeritSphere_Submission.zip'\"",
     "test": "npm --prefix server test"
   },
   "devDependencies": {

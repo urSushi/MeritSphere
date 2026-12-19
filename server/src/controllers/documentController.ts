@@ -27,7 +27,8 @@ export async function getDocuments(req: AuthenticatedRequest, res: Response) {
       let isExpired = false;
       let daysToExpiry = null;
       if (doc.expiryDate) {
-        const diff = doc.expiryDate.getTime() - now.getTime();
+        const expDate = new Date(doc.expiryDate);
+        const diff = expDate.getTime() - now.getTime();
         daysToExpiry = Math.ceil(diff / (1000 * 60 * 60 * 24));
         isExpired = diff < 0;
       }

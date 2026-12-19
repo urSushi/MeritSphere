@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeritSphere - Codebase Architecture & Technical Implementation Manual</title>
+  <style>
+    :root {
+      --primary: #0A192F;
+      --accent: #4F46E5;
+      --accent-light: #EEF2FF;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    .header-banner {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 28px; font-weight: 900; color: var(--primary); margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+    .meta-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      font-size: 12px;
+    }
+    .meta-box strong { color: var(--primary); display: block; font-size: 11px; text-transform: uppercase; }
+    h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 36px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h3 { font-size: 14px; font-weight: 700; color: var(--primary); margin: 20px 0 8px; }
+    p { font-size: 13px; margin-bottom: 12px; color: #334155; }
+    ul { margin: 8px 0 16px 24px; font-size: 13px; }
+    li { margin-bottom: 6px; }
+    pre {
+      background: #0B0F17;
+      color: #E2E8F0;
+      padding: 16px;
+      border-radius: 12px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 11.5px;
+      overflow-x: auto;
+      margin: 14px 0;
+      line-height: 1.5;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 12px;
+    }
+    th {
+      background: var(--primary);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    tr:nth-child(even) td { background: var(--bg); }
+    .callout {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      margin: 16px 0;
+    }
+    .callout-title { font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+    .actions {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn {
+      padding: 10px 20px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 12px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+      .actions, .btn { display: none !important; }
+      pre { background: #F8FAFC !important; color: #000000 !important; border: 1px solid #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-banner">
+      <div class="badge">Web Technology Lab Project</div>
+      <h1>MERITSPHERE</h1>
+      <div class="subtitle">Comprehensive Codebase Architecture & Technical Implementation Manual</div>
+    </div>
+
+    <div class="meta-box">
+      <div>
+        <strong>Course</strong>
+        Web Technology Lab (WT Project)
+      </div>
+      <div>
+        <strong>Developer</strong>
+        Usmaan Abdul Jaleel Shisha
+      </div>
+      <div>
+        <strong>Architecture</strong>
+        Decoupled Client-Server (REST API + Reactive SPA)
+      </div>
+      <div>
+        <strong>Database</strong>
+        MongoDB Atlas (Mongoose ODM)
+      </div>
+    </div>
+
+    <h2>1. Full-Stack System Architecture</h2>
+    <p>MeritSphere is built as a decoupled client-server web application. The frontend is served as a high-performance Single Page Application (SPA) built with React 18, TypeScript, and Vite, while the backend is an Express.js HTTP application server running on Node.js.</p>
+    <div class="callout">
+      <div class="callout-title">Architectural Data Flow Pipeline</div>
+      Browser Client (Vite / React 18) &rarr; Axios HTTP Client (JWT Bearer Token) &rarr; Express Middleware (Helmet, CORS, RateLimiter) &rarr; JWT Auth & RBAC &rarr; Controller Layer &rarr; Algorithmic Services &rarr; Mongoose ODM &rarr; MongoDB Atlas Cloud Database.
+    </div>
+
+    <h2>2. Database Schema Specification</h2>
+    <p>Data modeling is enforced using Mongoose schemas in <code>server/src/models/index.ts</code>. Primary models include User, StudentProfile, ProviderProfile, Scholarship, Application, Document, and AuditLog with compound unique indexes preventing duplicate application submissions.</p>
+
+    <h2>3. Authentication & Security Layer</h2>
+    <p>User passwords are encrypted with bcryptjs (10 salt rounds). Authentication is stateless using 7-day signed JSON Web Tokens (JWT). Routes are secured using <code>authenticateToken</code> and <code>requireRole</code> middleware.</p>
+
+    <h2>4. Core Algorithmic Services</h2>
+    <p>The system features 3 distinct mathematical engines:</p>
+    <ul>
+      <li><strong>Matching Engine (matchingService.ts)</strong>: Weighted multi-dimensional composite compatibility scoring across Degree (25%), Field (25%), GPA (20%), Country (15%), and Language (15%).</li>
+      <li><strong>Eligibility Engine (eligibilityService.ts)</strong>: Deterministic gatekeeper validating GPA thresholds, degree compatibility, and mandatory language criteria.</li>
+      <li><strong>Readiness Calculator (readinessService.ts)</strong>: 100-point metric factoring profile completeness (30%), vault documents (40%), eligibility (20%), and deadline urgency (10%).</li>
+    </ul>
+
+    <h2>5. Executive Monthly Reporting & Print Pipeline</h2>
+    <p>The monthly reporting module (<code>MonthlyReportSegment.tsx</code>) computes real-time application funnels, acceptance rates, and native vector SVG trajectory charts. Supported by <code>@media print</code> rules for instant, high-DPI PDF generation.</p>
+
+    <div class="actions">
+      <div style="font-size: 11px; color: var(--text-muted);">MeritSphere WT Project Architecture &copy; 2026</div>
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+</body>
+</html>

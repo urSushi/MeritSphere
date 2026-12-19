@@ -279,7 +279,8 @@ export const db = {
           filter.degreeLevel = new RegExp(where.degreeLevel.contains, 'i');
         }
         if (where.fieldOfStudy?.contains) {
-          filter.fieldOfStudy = new RegExp(where.fieldOfStudy.contains, 'i');
+          const escaped = where.fieldOfStudy.contains.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          filter.fieldOfStudy = new RegExp(`^(${escaped}|All Fields)$`, 'i');
         }
         if (where.OR && Array.isArray(where.OR)) {
           const orTerms: any[] = [];

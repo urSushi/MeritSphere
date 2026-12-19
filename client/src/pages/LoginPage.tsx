@@ -31,8 +31,8 @@ const DEMO_ACCOUNTS: DemoAccount[] = [
     role: 'STUDENT',
     title: 'Student Account',
     name: 'Usmaan Abdul Jaleel Shisha',
-    email: 'alex@meritsphere.edu',
-    pass: 'alex123',
+    email: 'usmaan@meritsphere.edu',
+    pass: 'usmaan123',
     desc: 'Explore matched grants, readiness checklist, application tracker & document vault.',
     icon: User,
     badgeClass: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 border-blue-200 dark:border-blue-800'
